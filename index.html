@@ -1,0 +1,1840 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Physio Lern Akademie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#060e1c;--surf:#0b1628;--card:#0f1e35;--border:#1a3050;
+  --accent:#00d4aa;--blue:#4fa3f7;--gold:#f7c948;--pink:#f472b6;
+  --text:#dde8f5;--muted:#5a7899;--neuro:#a78bfa;--manual:#34d399;
+  --danger:#f87171;--warn:#fb923c;--r:10px;--sub:var(--accent);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',system-ui,sans-serif;font-size:16px;display:flex;flex-direction:column}
+::-webkit-scrollbar{width:5px;height:5px;background:var(--surf)}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* HEADER */
+#hdr{background:var(--surf);border-bottom:1px solid var(--border);padding:0 18px;height:56px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-shrink:0;position:relative;z-index:100}
+#hdr::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent)40,transparent)}
+.logo-wrap{display:flex;align-items:center;gap:11px}
+.logo-t{font-family:'Playfair Display',Georgia,serif;font-size:1.1rem;font-weight:700;color:var(--accent);letter-spacing:.05em;line-height:1.1}
+.logo-s{font-size:.6rem;color:var(--muted);letter-spacing:.13em;font-family:'DM Mono',monospace}
+.hdr-r{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.ctrl-g{display:flex;align-items:center;gap:5px;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:4px 9px}
+.ibtn{background:transparent;border:none;cursor:pointer;color:var(--text);font-size:1.05rem;padding:3px 4px;border-radius:5px;transition:opacity .2s}
+.ibtn:hover{opacity:.65}
+.ibtn.on{color:var(--accent)}
+.cl{font-size:.66rem;color:var(--muted);font-family:'DM Mono',monospace;white-space:nowrap}
+input[type=range]{width:58px;accent-color:var(--accent);cursor:pointer;vertical-align:middle}
+.fbtn{background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:5px;padding:3px 7px;cursor:pointer;font-size:.8rem;font-family:'DM Mono',monospace;transition:border-color .2s}
+.fbtn:hover{border-color:var(--accent)}
+.badge{border-radius:6px;padding:3px 9px;font-size:.7rem;font-family:'DM Mono',monospace;font-weight:500}
+.stgl{background:transparent;border:1px solid var(--border);color:var(--muted);border-radius:6px;padding:4px 8px;cursor:pointer;font-size:.9rem;transition:border-color .2s,color .2s}
+.stgl:hover{border-color:var(--accent);color:var(--accent)}
+
+/* LAYOUT */
+#app{display:flex;flex:1;overflow:hidden}
+
+/* SIDEBAR */
+#sb{width:262px;flex-shrink:0;background:var(--surf);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden;transition:width .22s ease,opacity .22s ease}
+#sb.closed{width:0;opacity:0;pointer-events:none}
+.sb-sec{padding:11px;border-bottom:1px solid var(--border)}
+.subbtn{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:8px 10px;margin-bottom:4px;border-radius:8px;cursor:pointer;border:2px solid var(--border);background:transparent;color:var(--muted);font-size:.82rem;font-weight:600;font-family:'DM Sans',sans-serif;transition:all .18s}
+.subbtn.an{border-color:var(--neuro);background:rgba(167,139,250,.09);color:var(--neuro)}
+.subbtn.am{border-color:var(--manual);background:rgba(52,211,153,.09);color:var(--manual)}
+.subbtn:hover:not(.an):not(.am){border-color:var(--text);color:var(--text)}
+.vbtn{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;padding:6px 10px;margin-bottom:2px;border-radius:6px;border:none;background:transparent;color:var(--muted);cursor:pointer;font-size:.81rem;font-family:'DM Sans',sans-serif;transition:background .18s,color .18s}
+.vbtn.act{background:rgba(79,163,247,.14);color:var(--blue)}
+.vbtn:hover:not(.act){background:var(--card);color:var(--text)}
+.kbd{background:var(--border);border-radius:3px;padding:1px 5px;font-size:.63rem;font-family:'DM Mono',monospace;color:var(--muted)}
+.chlist{flex:1;overflow-y:auto;padding:5px 0}
+.chlbl{padding:6px 12px;font-size:.6rem;letter-spacing:.12em;color:var(--muted);font-family:'DM Mono',monospace}
+.chbtn{display:flex;align-items:flex-start;gap:7px;width:100%;text-align:left;padding:8px 12px;border:none;border-left:3px solid transparent;background:transparent;color:var(--muted);cursor:pointer;font-size:.78rem;line-height:1.35;font-family:'DM Sans',sans-serif;transition:all .13s}
+.chbtn:hover:not(.act){color:var(--text);background:var(--card)}
+.chbtn.act{border-left-color:var(--sub);color:var(--text);background:rgba(0,212,170,.06)}
+.chicon{flex-shrink:0;margin-top:1px}
+.shortcuts{padding:9px 12px;border-top:1px solid var(--border)}
+.sclbl{font-size:.6rem;color:var(--muted);letter-spacing:.1em;font-family:'DM Mono',monospace;margin-bottom:5px}
+.scrow{display:flex;justify-content:space-between;margin-bottom:3px;font-size:.7rem}
+.scdesc{color:var(--muted)}
+
+/* MAIN */
+#main{flex:1;overflow-y:auto;padding:26px 30px;min-width:0}
+
+/* CHAPTER HEADER */
+.chhdr{margin-bottom:22px;display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.chmeta{font-size:.66rem;letter-spacing:.1em;color:var(--sub);font-family:'DM Mono',monospace;font-weight:500;margin-bottom:5px;display:flex;align-items:center;gap:5px}
+.chtitle{font-family:'Playfair Display',Georgia,serif;font-size:1.85rem;font-weight:700;color:var(--text);line-height:1.15}
+.chacts{display:flex;gap:7px;flex-wrap:wrap;align-items:flex-start;margin-top:4px}
+.abtn{padding:6px 14px;border-radius:8px;cursor:pointer;font-size:.81rem;font-weight:600;font-family:'DM Sans',sans-serif;transition:all .2s;border:1px solid;display:flex;align-items:center;gap:5px}
+.abtn.p{background:rgba(0,212,170,.1);border-color:rgba(0,212,170,.35);color:var(--sub)}
+.abtn.p:hover{background:rgba(0,212,170,.2)}
+.abtn.s{background:rgba(247,201,72,.08);border-color:rgba(247,201,72,.28);color:var(--gold)}
+.abtn.s:hover{background:rgba(247,201,72,.18)}
+
+/* DIAGRAM BOX */
+.dbox{margin-bottom:24px;background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:16px 20px;position:relative;overflow:hidden}
+.dbox::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--sub),transparent)}
+.dhdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:6px}
+.dlbl{font-size:.7rem;letter-spacing:.1em;color:var(--sub);font-family:'DM Mono',monospace;font-weight:500}
+.spkbtn{background:transparent;border:1px solid var(--border);color:var(--muted);border-radius:5px;padding:3px 9px;cursor:pointer;font-size:.72rem;transition:border-color .2s,color .2s}
+.spkbtn:hover{border-color:var(--accent);color:var(--accent)}
+.dcap{margin-top:10px;font-size:.76rem;color:var(--muted);line-height:1.65;font-style:italic}
+
+/* SECTION CARD */
+.scard{margin-bottom:16px;background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:18px 20px;transition:border-color .2s}
+.scard:hover{border-color:rgba(0,212,170,.25)}
+.shdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:5px}
+.stitle{font-family:'DM Mono',monospace;font-size:.85rem;font-weight:500;color:var(--sub);letter-spacing:.03em}
+.stext{line-height:1.9;color:var(--text);font-family:'DM Sans',sans-serif;font-size:.93rem}
+
+/* TERMS */
+.tbox{margin-bottom:20px;background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:18px 20px}
+.thdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:6px}
+.ttitle{font-family:'DM Mono',monospace;font-size:.76rem;letter-spacing:.08em;font-weight:500;color:var(--accent)}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:9px}
+.tcard{background:var(--surf);border:1px solid var(--border);border-radius:8px;padding:11px 13px;transition:border-color .2s,transform .13s}
+.tcard:hover{border-color:var(--accent);transform:translateY(-1px)}
+.tlbl{font-size:.66rem;color:var(--muted);margin-bottom:2px;font-family:'DM Mono',monospace}
+.tcol{font-weight:600;color:var(--text);margin-bottom:6px;font-size:.88rem}
+.tlat{color:var(--sub);font-style:italic;font-size:.81rem;line-height:1.4}
+.tspk{margin-top:6px;background:transparent;border:none;color:var(--muted);cursor:pointer;font-size:.7rem;padding:1px 0;transition:color .2s}
+.tspk:hover{color:var(--accent)}
+
+/* NAV */
+.chnav{display:flex;justify-content:space-between;align-items:center;margin-top:6px;padding-top:18px;border-top:1px solid var(--border)}
+.nvbtn{background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:8px 18px;cursor:pointer;font-size:.82rem;font-family:'DM Sans',sans-serif;transition:all .2s}
+.nvbtn:hover:not(:disabled){border-color:var(--sub);color:var(--sub)}
+.nvbtn:disabled{opacity:.35;cursor:default}
+.nvcount{font-size:.75rem;color:var(--muted);font-family:'DM Mono',monospace}
+
+/* GLOSSARY */
+#gv h2{font-family:'Playfair Display',Georgia,serif;font-size:1.65rem;color:var(--accent);margin-bottom:3px}
+.gsub{font-size:.82rem;color:var(--muted);margin-bottom:14px}
+.gctrls{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:12px}
+.gsrch{flex:1;min-width:190px;padding:8px 13px;background:var(--card);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:.9rem;font-family:'DM Sans',sans-serif;outline:none;transition:border-color .2s}
+.gsrch:focus{border-color:var(--accent)}
+.gflt{padding:8px 13px;background:var(--card);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:.82rem;cursor:pointer;outline:none}
+.gcnt{font-size:.75rem;color:var(--muted);margin-bottom:12px;font-family:'DM Mono',monospace}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:9px}
+.gcard{background:var(--card);border:1px solid var(--border);border-radius:9px;padding:12px 15px;transition:border-color .2s,transform .13s}
+.gcard:hover{border-color:var(--accent);transform:translateY(-1px)}
+.gcch{font-size:.64rem;color:var(--muted);margin-bottom:6px;font-family:'DM Mono',monospace}
+.gcols{display:flex;gap:11px}
+.gcol{flex:1;min-width:0}
+.gdiv{width:1px;background:var(--border);align-self:stretch;flex-shrink:0}
+
+/* AI CHAT */
+#av{display:flex;flex-direction:column;height:calc(100vh - 106px)}
+#av h2{font-family:'Playfair Display',Georgia,serif;font-size:1.55rem;color:var(--blue);margin-bottom:3px}
+.aisub{font-size:.82rem;color:var(--muted);margin-bottom:12px}
+.qbtns{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.qbtn{background:var(--card);border:1px solid var(--border);color:var(--muted);border-radius:18px;padding:5px 12px;cursor:pointer;font-size:.76rem;font-family:'DM Sans',sans-serif;transition:all .18s}
+.qbtn:hover{border-color:var(--blue);color:var(--blue)}
+#chatlog{flex:1;overflow-y:auto;background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:13px;display:flex;flex-direction:column;gap:11px;margin-bottom:9px}
+.msg{animation:sli .22s ease;display:flex;gap:9px;align-items:flex-start}
+.msg.u{flex-direction:row-reverse}
+.mav{width:30px;height:30px;border-radius:50%;background:var(--accent);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.85rem}
+.msg.u .mav{background:var(--blue)}
+.mbub{max-width:82%;background:var(--surf);border:1px solid var(--border);border-radius:9px;padding:10px 13px;font-size:.9rem;line-height:1.75;white-space:pre-wrap;font-family:'DM Sans',sans-serif}
+.msg.u .mbub{background:rgba(79,163,247,.1);border-color:rgba(79,163,247,.22)}
+.thinking{color:var(--muted);font-style:italic}
+.airow{display:flex;gap:6px}
+.micbtn{background:var(--card);border:1px solid var(--border);color:var(--muted);border-radius:9px;padding:0 13px;cursor:pointer;font-size:1.05rem;min-width:44px;transition:all .18s}
+.micbtn.on{background:rgba(0,212,170,.12);border-color:var(--accent);color:var(--accent)}
+.aiinp{flex:1;padding:10px 13px;background:var(--card);border:1px solid var(--border);border-radius:9px;color:var(--text);font-size:.9rem;font-family:'DM Sans',sans-serif;outline:none;transition:border-color .2s}
+.aiinp:focus{border-color:var(--blue)}
+.sndbtn{background:var(--accent);border:none;color:var(--bg);border-radius:9px;padding:0 18px;cursor:pointer;font-weight:700;font-size:.86rem;font-family:'DM Sans',sans-serif;transition:opacity .2s}
+.sndbtn:disabled{opacity:.4;cursor:default}
+.sdot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse 1.2s infinite;margin-left:7px;vertical-align:middle}
+
+/* UTIL */
+#ann{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.hidden{display:none!important}
+.divl{width:1px;height:16px;background:var(--border)}
+@keyframes sli{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+</style>
+</head>
+<body>
+<div id="ann" aria-live="polite" aria-atomic="true"></div>
+
+<header id="hdr" role="banner">
+  <div class="logo-wrap">
+    <button class="stgl" id="sbtgl" aria-label="Seitenleiste">☰</button>
+    <div>
+      <div class="logo-t">PHYSIO LERN AKADEMIE</div>
+      <div class="logo-s">EXAMENSVORBEREITUNG · NEUROBIOLOGIE &amp; MANUELLE THERAPIE</div>
+    </div>
+  </div>
+  <div class="hdr-r">
+    <div class="ctrl-g">
+      <button class="ibtn" id="playBtn" aria-label="Vorlesen (R)">▶</button>
+      <div class="divl"></div>
+      <span class="cl">Tempo</span>
+      <input type="range" id="rateSlider" min="0.6" max="1.1" step="0.05" value="0.88" aria-label="Sprechtempo">
+      <span class="cl" id="rateVal" style="min-width:30px">0.88×</span>
+    </div>
+    <div style="display:flex;gap:3px">
+      <button class="fbtn" id="fontM" aria-label="Kleiner">A−</button>
+      <button class="fbtn" id="fontP" aria-label="Größer">A+</button>
+    </div>
+    <span class="badge" id="tbadge" style="background:rgba(0,212,170,.1);border:1px solid rgba(0,212,170,.3);color:var(--accent)">— Begriffe</span>
+  </div>
+</header>
+
+<div id="app">
+  <nav id="sb" role="navigation" aria-label="Navigation">
+    <div class="sb-sec">
+      <button class="subbtn an" id="snNeuro" data-sub="neurobiologie">🧠 Neurobiologie</button>
+      <button class="subbtn" id="snManual" data-sub="manuelleTherapie">🤲 Manuelle Therapie</button>
+    </div>
+    <div class="sb-sec">
+      <button class="vbtn act" data-view="content">📖 Inhalte <span class="kbd">1</span></button>
+      <button class="vbtn" data-view="glossary">📚 Glossar <span class="kbd">2</span></button>
+      <button class="vbtn" data-view="ai">🤖 KI-Assistent <span class="kbd">3</span></button>
+    </div>
+    <div class="chlist" id="chlist"><div class="chlbl">KAPITEL</div></div>
+    <div class="shortcuts">
+      <div class="sclbl">TASTENKÜRZEL</div>
+      <div class="scrow"><span class="kbd">→ n</span><span class="scdesc">Nächstes</span></div>
+      <div class="scrow"><span class="kbd">← p</span><span class="scdesc">Voriges</span></div>
+      <div class="scrow"><span class="kbd">r</span><span class="scdesc">Vorlesen</span></div>
+      <div class="scrow"><span class="kbd">s</span><span class="scdesc">Stop</span></div>
+    </div>
+  </nav>
+
+  <main id="main" role="main">
+    <div id="cv">
+      <div class="chhdr">
+        <div><div class="chmeta" id="chmeta"></div><h2 class="chtitle" id="chtitle"></h2></div>
+        <div class="chacts">
+          <button class="abtn p" id="readBtn">▶ Vorlesen</button>
+          <button class="abtn s" id="quizBtn">✏️ KI-Quiz</button>
+        </div>
+      </div>
+      <div id="diagArea"></div>
+      <div id="secArea"></div>
+      <div id="termArea"></div>
+      <div class="chnav">
+        <button class="nvbtn" id="prevBtn">← Voriges</button>
+        <span class="nvcount" id="navCnt"></span>
+        <button class="nvbtn" id="nextBtn">Nächstes →</button>
+      </div>
+    </div>
+
+    <div id="gv" class="hidden">
+      <h2>📚 Fachbegriff-Glossar</h2>
+      <div class="gsub" id="gsub"></div>
+      <div class="gctrls">
+        <input class="gsrch" id="gsrch" type="search" placeholder="Begriff suchen…" aria-label="Glossar durchsuchen">
+        <select class="gflt" id="gflt" aria-label="Fach filtern">
+          <option value="all">Alle Fächer</option>
+          <option value="neuro">Neurobiologie</option>
+          <option value="manual">Manuelle Therapie</option>
+        </select>
+      </div>
+      <div class="gcnt" id="gcnt"></div>
+      <div class="ggrid" id="ggrid"></div>
+    </div>
+
+    <div id="av" class="hidden">
+      <h2>🤖 KI-Lernassistent</h2>
+      <div class="aisub" id="aisub"></div>
+      <div class="qbtns" id="qbtns">
+        <button class="qbtn">Kapitel einfach erklären</button>
+        <button class="qbtn">3 Prüfungsfragen stellen</button>
+        <button class="qbtn">Wichtigste Fachbegriffe?</button>
+        <button class="qbtn">Klinische Relevanz?</button>
+        <button class="qbtn">Häufige Prüfungsfallen?</button>
+      </div>
+      <div id="chatlog" role="log" aria-live="polite"></div>
+      <div class="airow">
+        <button class="micbtn" id="micBtn" aria-label="Spracheingabe">🎤</button>
+        <input class="aiinp" id="aiInp" type="text" placeholder="Frage eingeben… (Enter)">
+        <button class="sndbtn" id="sndBtn" disabled>Senden</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+'use strict';
+// Safe text registry for onclick handlers
+const _spk = [];
+function _reg(text) { _spk.push(text); return _spk.length - 1; }
+function _speak(idx, label) { speak(_spk[idx] || '', typeof label === 'number' ? (_spk[label]||'') : (label||'')); }
+
+
+// ── SVG DIAGRAMME ──────────────────────────────────────
+const SVGS = {
+  neuron: `<svg viewBox="0 0 520 180" aria-label="Anatomie eines Neurons" role="img" style="width:100%;max-width:520px;display:block;margin:0 auto">
+  <defs>
+    <linearGradient id="axGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#a78bfa"/><stop offset="100%" stop-color="#4fa3f7"/>
+    </linearGradient>
+    <radialGradient id="somaGrad" cx="50%" cy="40%">
+      <stop offset="0%" stop-color="#c4b5fd"/><stop offset="100%" stop-color="#7c3aed"/>
+    </radialGradient>
+  </defs>
+  <title>Neuron-Anatomie</title>
+  <line x1="60" y1="90" x2="20" y2="50" stroke="#a78bfa" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="65" y1="95" x2="15" y2="130" stroke="#a78bfa" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="70" y1="85" x2="10" y2="60" stroke="#a78bfa" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="75" y1="100" x2="18" y2="140" stroke="#a78bfa" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="55" y1="88" x2="5" y2="45" stroke="#a78bfa" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="65" y1="82" x2="22" y2="35" stroke="#a78bfa" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="20" cy="50" r="4" fill="#c4b5fd"/>
+  <circle cx="15" cy="130" r="4" fill="#c4b5fd"/>
+  <circle cx="10" cy="60" r="4" fill="#c4b5fd"/>
+  <circle cx="18" cy="140" r="4" fill="#c4b5fd"/>
+  <circle cx="5" cy="45" r="4" fill="#c4b5fd"/>
+  <circle cx="22" cy="35" r="4" fill="#c4b5fd"/>
+  <ellipse cx="90" cy="90" rx="35" ry="35" fill="url(#somaGrad)" stroke="#c4b5fd" stroke-width="2"/>
+  <circle cx="90" cy="85" r="9" fill="#1e0a5e" stroke="#e0d4ff" stroke-width="1.5"/>
+  <text x="90" y="88" text-anchor="middle" fill="#e0d4ff" font-size="6" font-weight="bold">N</text>
+  <path d="M125,90 Q145,90 155,90" stroke="url(#axGrad)" stroke-width="5" fill="none"/>
+  <rect x="155" y="84" width="35" height="12" rx="6" fill="#4fa3f780" stroke="#4fa3f7" stroke-width="1.5"/>
+  <circle cx="192" cy="90" r="4" fill="#f7c948" stroke="#b45309" stroke-width="1.5"/>
+  <rect x="195" y="84" width="35" height="12" rx="6" fill="#4fa3f780" stroke="#4fa3f7" stroke-width="1.5"/>
+  <circle cx="232" cy="90" r="4" fill="#f7c948" stroke="#b45309" stroke-width="1.5"/>
+  <rect x="235" y="84" width="35" height="12" rx="6" fill="#4fa3f780" stroke="#4fa3f7" stroke-width="1.5"/>
+  <circle cx="272" cy="90" r="4" fill="#f7c948" stroke="#b45309" stroke-width="1.5"/>
+  <rect x="275" y="84" width="35" height="12" rx="6" fill="#4fa3f780" stroke="#4fa3f7" stroke-width="1.5"/>
+  <circle cx="312" cy="90" r="4" fill="#f7c948" stroke="#b45309" stroke-width="1.5"/>
+  <rect x="315" y="84" width="35" height="12" rx="6" fill="#4fa3f780" stroke="#4fa3f7" stroke-width="1.5"/>
+  <circle cx="352" cy="90" r="4" fill="#f7c948" stroke="#b45309" stroke-width="1.5"/>
+  <rect x="355" y="84" width="35" height="12" rx="6" fill="#4fa3f780" stroke="#4fa3f7" stroke-width="1.5"/>
+  <line x1="395" y1="90" x2="405" y2="70" stroke="#4fa3f7" stroke-width="2"/>
+  <line x1="395" y1="90" x2="405" y2="110" stroke="#4fa3f7" stroke-width="2"/>
+  <line x1="395" y1="90" x2="415" y2="55" stroke="#4fa3f7" stroke-width="2"/>
+  <line x1="395" y1="90" x2="415" y2="125" stroke="#4fa3f7" stroke-width="2"/>
+  <line x1="395" y1="90" x2="425" y2="48" stroke="#4fa3f7" stroke-width="2"/>
+  <line x1="395" y1="90" x2="425" y2="132" stroke="#4fa3f7" stroke-width="2"/>
+  <circle cx="395" cy="90" r="5" fill="#00d4aa" stroke="#065f46" stroke-width="1.5"/>
+  <circle cx="405" cy="70" r="7" fill="#00d4aa" stroke="#065f46" stroke-width="1.5"/>
+  <circle cx="405" cy="110" r="7" fill="#00d4aa" stroke="#065f46" stroke-width="1.5"/>
+  <circle cx="415" cy="55" r="7" fill="#00d4aa" stroke="#065f46" stroke-width="1.5"/>
+  <circle cx="415" cy="125" r="7" fill="#00d4aa" stroke="#065f46" stroke-width="1.5"/>
+  <circle cx="425" cy="48" r="7" fill="#00d4aa" stroke="#065f46" stroke-width="1.5"/>
+  <circle cx="425" cy="132" r="7" fill="#00d4aa" stroke="#065f46" stroke-width="1.5"/>
+  <text x="18" y="165" fill="#a78bfa" font-size="9" font-weight="bold">Dendrit</text>
+  <text x="68" y="145" fill="#c4b5fd" font-size="9">Soma</text>
+  <text x="200" y="72" fill="#4fa3f7" font-size="9">Myelinscheide</text>
+  <text x="228" y="112" fill="#f7c948" font-size="8">Ranvier-Schnürring</text>
+  <text x="415" y="165" fill="#00d4aa" font-size="9">Boutons terminaux</text>
+  <text x="128" y="108" fill="#e0d4ff" font-size="8">Axonhügel</text>
+</svg>`,
+
+  actionPotential: `<svg viewBox="0 0 480 200" aria-label="Aktionspotenzial Kurve" role="img" style="width:100%;max-width:480px;display:block;margin:0 auto">
+  <title>Aktionspotenzial</title>
+  <rect width="480" height="200" fill="#060e1c" rx="8"/>
+  <line x1="60" y1="30" x2="460" y2="30" stroke="#1a3050" stroke-width="1"/>
+  <line x1="60" y1="70" x2="460" y2="70" stroke="#1a3050" stroke-width="1"/>
+  <line x1="60" y1="110" x2="460" y2="110" stroke="#1a3050" stroke-width="1"/>
+  <line x1="60" y1="150" x2="460" y2="150" stroke="#1a3050" stroke-width="1"/>
+  <line x1="60" y1="190" x2="460" y2="190" stroke="#1a3050" stroke-width="1"/>
+  <line x1="60" y1="10" x2="60" y2="180" stroke="#5a7899" stroke-width="2"/>
+  <line x1="60" y1="180" x2="460" y2="180" stroke="#5a7899" stroke-width="2"/>
+  <line x1="60" y1="110" x2="460" y2="110" stroke="#5a789960" stroke-width="1" stroke-dasharray="4,4"/>
+  <polyline points="60,158 120,158 140,155 160,50 200,50 230,30 260,100 310,165 360,170 400,160 440,158 460,158"
+    fill="none" stroke="#00d4aa" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="5" y="35" fill="#f7c948" font-size="9">+30</text>
+  <text x="5" y="115" fill="#5a7899" font-size="9">0</text>
+  <text x="5" y="162" fill="#a78bfa" font-size="9">−70</text>
+  <line x1="60" y1="140" x2="460" y2="140" stroke="#fb923c60" stroke-width="1" stroke-dasharray="5,3"/>
+  <text x="62" y="138" fill="#fb923c" font-size="8">Schwelle −55mV</text>
+  <text x="100" y="175" fill="#5a7899" font-size="8">Ruhe</text>
+  <text x="148" y="45" fill="#f87171" font-size="8">Depol.</text>
+  <text x="258" y="82" fill="#4fa3f7" font-size="8">Repol.</text>
+  <text x="320" y="175" fill="#f472b6" font-size="8">Hyperpolar.</text>
+  <text x="220" y="197" fill="#5a7899" font-size="9">Zeit (ms)</text>
+</svg>`,
+
+  synapse: `<svg viewBox="0 0 400 220" aria-label="Chemische Synapse" role="img" style="width:100%;max-width:400px;display:block;margin:0 auto">
+  <title>Synapse</title>
+  <rect width="400" height="220" fill="#060e1c" rx="8"/>
+  <ellipse cx="200" cy="65" rx="80" ry="45" fill="#1e1060" stroke="#a78bfa" stroke-width="2"/>
+  <text x="200" y="20" text-anchor="middle" fill="#c4b5fd" font-size="10" font-weight="bold">Präsynaptische Endigung</text>
+  <circle cx="165" cy="55" r="7" fill="#7c3aed" stroke="#c4b5fd" stroke-width="1.5"/>
+  <circle cx="185" cy="50" r="7" fill="#7c3aed" stroke="#c4b5fd" stroke-width="1.5"/>
+  <circle cx="205" cy="48" r="7" fill="#7c3aed" stroke="#c4b5fd" stroke-width="1.5"/>
+  <circle cx="225" cy="52" r="7" fill="#7c3aed" stroke="#c4b5fd" stroke-width="1.5"/>
+  <circle cx="245" cy="57" r="7" fill="#7c3aed" stroke="#c4b5fd" stroke-width="1.5"/>
+  <circle cx="175" cy="70" r="7" fill="#7c3aed" stroke="#c4b5fd" stroke-width="1.5"/>
+  <circle cx="200" cy="68" r="7" fill="#7c3aed" stroke="#c4b5fd" stroke-width="1.5"/>
+  <circle cx="225" cy="70" r="7" fill="#7c3aed" stroke="#c4b5fd" stroke-width="1.5"/>
+  <circle cx="175" cy="115" r="5" fill="#f7c948" stroke="#b45309" stroke-width="1"/>
+  <circle cx="190" cy="118" r="5" fill="#f7c948" stroke="#b45309" stroke-width="1"/>
+  <circle cx="205" cy="112" r="5" fill="#f7c948" stroke="#b45309" stroke-width="1"/>
+  <circle cx="220" cy="116" r="5" fill="#f7c948" stroke="#b45309" stroke-width="1"/>
+  <circle cx="235" cy="114" r="5" fill="#f7c948" stroke="#b45309" stroke-width="1"/>
+  <rect x="110" y="108" width="180" height="22" fill="#0b1628" stroke="#1a3050" stroke-width="1" rx="2"/>
+  <text x="200" y="122" text-anchor="middle" fill="#5a7899" font-size="9">Synaptischer Spalt (20–50nm)</text>
+  <rect x="100" y="130" width="200" height="18" rx="4" fill="#0d3d2f" stroke="#34d399" stroke-width="2"/>
+  <text x="200" y="142" text-anchor="middle" fill="#34d399" font-size="9" font-weight="bold">Postsynaptische Membran</text>
+  <rect x="138" y="148" width="14" height="18" rx="3" fill="#065f46" stroke="#34d399" stroke-width="1.5"/>
+  <rect x="158" y="148" width="14" height="18" rx="3" fill="#065f46" stroke="#34d399" stroke-width="1.5"/>
+  <rect x="178" y="148" width="14" height="18" rx="3" fill="#065f46" stroke="#34d399" stroke-width="1.5"/>
+  <rect x="198" y="148" width="14" height="18" rx="3" fill="#065f46" stroke="#34d399" stroke-width="1.5"/>
+  <rect x="218" y="148" width="14" height="18" rx="3" fill="#065f46" stroke="#34d399" stroke-width="1.5"/>
+  <rect x="238" y="148" width="14" height="18" rx="3" fill="#065f46" stroke="#34d399" stroke-width="1.5"/>
+  <text x="120" y="80" fill="#4fa3f7" font-size="9">Ca²⁺</text>
+  <text x="200" y="200" text-anchor="middle" fill="#f7c948" font-size="9">NT = Neurotransmitter (Glutamat, ACh usw.)</text>
+</svg>`,
+
+  gateControl: `<svg viewBox="0 0 440 220" aria-label="Gate-Control-Theorie" role="img" style="width:100%;max-width:440px;display:block;margin:0 auto">
+  <title>Gate-Control-Theorie</title>
+  <rect width="440" height="220" fill="#060e1c" rx="8"/>
+  <ellipse cx="220" cy="110" rx="55" ry="70" fill="#1e0a3c" stroke="#a78bfa" stroke-width="2"/>
+  <text x="220" y="85" text-anchor="middle" fill="#a78bfa" font-size="9">Rückenmark</text>
+  <ellipse cx="220" cy="65" rx="30" ry="18" fill="#3b1d7a" stroke="#c4b5fd" stroke-width="1.5"/>
+  <text x="220" y="68" text-anchor="middle" fill="#c4b5fd" font-size="7">Substantia</text>
+  <text x="220" y="78" text-anchor="middle" fill="#c4b5fd" font-size="7">gelatinosa</text>
+  <line x1="20" y1="60" x2="185" y2="62" stroke="#34d399" stroke-width="3" stroke-dasharray="6,3"/>
+  <text x="10" y="52" fill="#34d399" font-size="9" font-weight="bold">Aβ-Faser</text>
+  <text x="10" y="63" fill="#34d399" font-size="8">(Berührung)</text>
+  <text x="40" y="52" fill="#34d399" font-size="8"> → Tor schließt</text>
+  <line x1="20" y1="145" x2="185" y2="78" stroke="#f87171" stroke-width="3"/>
+  <text x="10" y="138" fill="#f87171" font-size="9" font-weight="bold">C-Faser</text>
+  <text x="10" y="149" fill="#f87171" font-size="8">(Schmerz)</text>
+  <text x="40" y="162" fill="#f87171" font-size="8"> → Tor öffnet</text>
+  <circle cx="195" cy="65" r="10" fill="#7c3aed" stroke="#c4b5fd" stroke-width="2"/>
+  <text x="195" y="69" text-anchor="middle" fill="white" font-size="7">I</text>
+  <circle cx="220" cy="110" r="14" fill="#1e3a6e" stroke="#4fa3f7" stroke-width="2"/>
+  <text x="220" y="114" text-anchor="middle" fill="#4fa3f7" font-size="9">T</text>
+  <line x1="234" y1="96" x2="280" y2="50" stroke="#4fa3f7" stroke-width="2.5"/>
+  <polygon points="280,44 275,54 285,54" fill="#4fa3f7"/>
+  <text x="285" y="50" fill="#4fa3f7" font-size="9">Thalamus</text>
+  <text x="285" y="62" fill="#4fa3f7" font-size="9">Kortex</text>
+  <line x1="380" y1="30" x2="280" y2="90" stroke="#f7c948" stroke-width="2" stroke-dasharray="5,3"/>
+  <text x="310" y="28" fill="#f7c948" font-size="9">Absteigende Hemmung</text>
+  <text x="310" y="40" fill="#f7c948" font-size="8">(PAG, Serotonin)</text>
+  <line x1="205" y1="65" x2="210" y2="98" stroke="#34d399" stroke-width="2"/>
+  <circle cx="210" cy="98" r="4" fill="#34d399"/>
+  <text x="130" y="215" fill="#5a7899" font-size="9">TENS, Massage, Bewegung aktivieren Aβ → Schmerzlinderung</text>
+</svg>`,
+
+  reflexArc: `<svg viewBox="0 0 480 200" aria-label="Monosynaptischer Reflexbogen" role="img" style="width:100%;max-width:480px;display:block;margin:0 auto">
+  <title>Reflexbogen</title>
+  <rect width="480" height="200" fill="#060e1c" rx="8"/>
+  <ellipse cx="60" cy="140" rx="40" ry="22" fill="#1e3a1a" stroke="#34d399" stroke-width="2"/>
+  <text x="60" y="143" text-anchor="middle" fill="#34d399" font-size="9">M. quadriceps</text>
+  <ellipse cx="60" cy="130" rx="15" ry="8" fill="#065f46" stroke="#00d4aa" stroke-width="1.5"/>
+  <text x="60" y="125" text-anchor="middle" fill="#00d4aa" font-size="7">Spindel</text>
+  <path d="M75,130 Q180,80 240,100" fill="none" stroke="#a78bfa" stroke-width="3" stroke-dasharray="7,3"/>
+  <text x="130" y="90" fill="#a78bfa" font-size="9">Ia-Afferenz</text>
+  <rect x="240" y="70" width="60" height="80" rx="14" fill="#1e0a3c" stroke="#a78bfa" stroke-width="2"/>
+  <text x="270" y="95" text-anchor="middle" fill="#a78bfa" font-size="8">Rücken-</text>
+  <text x="270" y="105" text-anchor="middle" fill="#a78bfa" font-size="8">mark</text>
+  <circle cx="270" cy="115" r="8" fill="#7c3aed" stroke="#c4b5fd" stroke-width="1.5"/>
+  <text x="270" y="119" text-anchor="middle" fill="white" font-size="7">α</text>
+  <path d="M270,123 Q200,160 95,148" fill="none" stroke="#34d399" stroke-width="3"/>
+  <polygon points="95,148 105,143 105,153" fill="#34d399"/>
+  <text x="165" y="172" fill="#34d399" font-size="9">α-Motoneuron (Efferenz)</text>
+  <ellipse cx="60" cy="85" rx="35" ry="18" fill="#3b1d1a" stroke="#f87171" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <text x="60" y="83" text-anchor="middle" fill="#f87171" font-size="8">Antagonist</text>
+  <line x1="270" y1="115" x2="130" y2="90" stroke="#f87171" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <circle cx="130" cy="90" r="5" fill="#f87171"/>
+  <text x="140" y="78" fill="#f87171" font-size="8">Rez. Inhibition</text>
+  <text x="5" y="195" fill="#f7c948" font-size="9">Patellarsehnenreflex: L3/L4 · monosynaptisch · Eigenreflex</text>
+</svg>`,
+
+  concavConvex: `<svg viewBox="0 0 460 200" aria-label="Konkav-Konvex-Regel" role="img" style="width:100%;max-width:460px;display:block;margin:0 auto">
+  <title>Konkav-Konvex-Regel</title>
+  <rect width="460" height="200" fill="#060e1c" rx="8"/>
+  <rect x="5" y="5" width="220" height="190" rx="8" fill="#0f1e35" stroke="#1a3050" stroke-width="1"/>
+  <text x="115" y="22" text-anchor="middle" fill="#34d399" font-size="10" font-weight="bold">KONVEX auf konkav</text>
+  <text x="115" y="35" text-anchor="middle" fill="#5a7899" font-size="8">z.B. Humeruskopf auf Glenoid</text>
+  <path d="M30,120 Q115,90 200,120" fill="none" stroke="#4fa3f7" stroke-width="3"/>
+  <text x="115" y="140" text-anchor="middle" fill="#4fa3f7" font-size="9">konkave Pfanne (fix)</text>
+  <ellipse cx="100" cy="105" rx="35" ry="22" fill="#1e3a6e" stroke="#34d399" stroke-width="2"/>
+  <text x="100" y="109" text-anchor="middle" fill="#34d399" font-size="8">konvex</text>
+  <path d="M100,80 Q130,65 155,78" fill="none" stroke="#f7c948" stroke-width="2"/>
+  <polygon points="155,78 148,70 158,70" fill="#f7c948"/>
+  <text x="118" y="64" fill="#f7c948" font-size="8">Roll →</text>
+  <path d="M100,128 Q70,138 50,128" fill="none" stroke="#f87171" stroke-width="2"/>
+  <polygon points="50,128 57,122 57,134" fill="#f87171"/>
+  <text x="38" y="152" fill="#f87171" font-size="8">Gleiten ← entgegen!</text>
+  <rect x="235" y="5" width="220" height="190" rx="8" fill="#0f1e35" stroke="#1a3050" stroke-width="1"/>
+  <text x="345" y="22" text-anchor="middle" fill="#a78bfa" font-size="10" font-weight="bold">KONKAV auf konvex</text>
+  <text x="345" y="35" text-anchor="middle" fill="#5a7899" font-size="8">z.B. Tibia auf Femur</text>
+  <path d="M260,110 Q345,75 430,110" fill="none" stroke="#f7c948" stroke-width="3"/>
+  <text x="345" y="72" text-anchor="middle" fill="#f7c948" font-size="9">konvexer Kopf (fix)</text>
+  <path d="M290,118 Q345,110 400,118" fill="none" stroke="#a78bfa" stroke-width="3"/>
+  <ellipse cx="345" cy="130" rx="35" ry="14" fill="#2d1b69" stroke="#a78bfa" stroke-width="2"/>
+  <text x="345" y="134" text-anchor="middle" fill="#a78bfa" font-size="8">konkav</text>
+  <path d="M345,95 Q370,80 390,92" fill="none" stroke="#f7c948" stroke-width="2"/>
+  <polygon points="390,92 383,84 393,84" fill="#f7c948"/>
+  <text x="355" y="78" fill="#f7c948" font-size="8">Roll →</text>
+  <path d="M345,144 Q370,155 390,145" fill="none" stroke="#34d399" stroke-width="2"/>
+  <polygon points="390,145 382,138 382,152" fill="#34d399"/>
+  <text x="348" y="165" fill="#34d399" font-size="8">Gleiten → gleich!</text>
+</svg>`,
+
+  maitlandGrades: `<svg viewBox="0 0 480 180" aria-label="Maitland Mobilisationsgrade I bis V" role="img" style="width:100%;max-width:480px;display:block;margin:0 auto">
+  <title>Maitland-Grade</title>
+  <rect width="480" height="180" fill="#060e1c" rx="8"/>
+  <text x="240" y="17" text-anchor="middle" fill="#dde8f5" font-size="11" font-weight="bold">Maitland-Mobilisationsgrade</text>
+  <rect x="40" y="80" width="380" height="20" rx="4" fill="#0f1e35" stroke="#1a3050" stroke-width="1"/>
+  <rect x="280" y="80" width="140" height="20" rx="4" fill="#1e2d4a" stroke="#4fa3f7" stroke-width="1"/>
+  <line x1="40" y1="75" x2="40" y2="105" stroke="#5a7899" stroke-width="2"/>
+  <line x1="170" y1="75" x2="170" y2="105" stroke="#4fa3f7" stroke-width="2"/>
+  <line x1="280" y1="75" x2="280" y2="105" stroke="#f7c948" stroke-width="2"/>
+  <line x1="420" y1="75" x2="420" y2="105" stroke="#f87171" stroke-width="2"/>
+  <text x="40" y="70" text-anchor="middle" fill="#5a7899" font-size="9">0°</text>
+  <text x="170" y="70" text-anchor="middle" fill="#4fa3f7" font-size="9">R1</text>
+  <text x="280" y="70" text-anchor="middle" fill="#f7c948" font-size="9">R2</text>
+  <rect x="42" y="82" width="28" height="16" rx="3" fill="#a78bfa50" stroke="#a78bfa" stroke-width="2"/>
+  <text x="56" y="94" text-anchor="middle" fill="#a78bfa" font-size="10" font-weight="bold">I</text>
+  <rect x="75" y="82" width="90" height="16" rx="3" fill="#34d39950" stroke="#34d399" stroke-width="2"/>
+  <text x="120" y="94" text-anchor="middle" fill="#34d399" font-size="10" font-weight="bold">II</text>
+  <rect x="175" y="82" width="100" height="16" rx="3" fill="#4fa3f750" stroke="#4fa3f7" stroke-width="2"/>
+  <text x="225" y="94" text-anchor="middle" fill="#4fa3f7" font-size="10" font-weight="bold">III</text>
+  <rect x="388" y="82" width="28" height="16" rx="3" fill="#f7c94850" stroke="#f7c948" stroke-width="2"/>
+  <text x="402" y="94" text-anchor="middle" fill="#f7c948" font-size="10" font-weight="bold">IV</text>
+  <rect x="425" y="78" width="30" height="24" rx="3" fill="#f8717150" stroke="#f87171" stroke-width="2" stroke-dasharray="4,2"/>
+  <text x="440" y="94" text-anchor="middle" fill="#f87171" font-size="10" font-weight="bold">V</text>
+  <text x="440" y="115" text-anchor="middle" fill="#f87171" font-size="8">Thrust</text>
+  <text x="56" y="120" text-anchor="middle" fill="#a78bfa" font-size="8">Schmerz</text>
+  <text x="120" y="120" text-anchor="middle" fill="#34d399" font-size="8">schmerzfrei</text>
+  <text x="225" y="120" text-anchor="middle" fill="#4fa3f7" font-size="8">bis Widerstand</text>
+  <text x="402" y="120" text-anchor="middle" fill="#f7c948" font-size="8">im Widerstand</text>
+  <circle cx="130" cy="90" r="5" fill="#f87171"/>
+  <text x="130" y="140" text-anchor="middle" fill="#f87171" font-size="8">P1 (erster Schmerz)</text>
+  <line x1="130" y1="105" x2="130" y2="133" stroke="#f87171" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="240" y="165" text-anchor="middle" fill="#5a7899" font-size="9">ROM (Bewegungsausmaß)</text>
+</svg>`,
+
+  spineAnatomy: `<svg viewBox="0 0 340 320" aria-label="Wirbelsäule HWS BWS LWS" role="img" style="width:100%;max-width:220px;display:block;margin:0 auto">
+  <title>Wirbelsäule</title>
+  <rect width="340" height="320" fill="#060e1c" rx="8"/>
+  <text x="170" y="22" text-anchor="middle" fill="#4fa3f7" font-size="11" font-weight="bold">HWS (C1–C7)</text>
+  <rect x="130" y="30" width="80" height="16" rx="4" fill="#1e3a6e" stroke="#4fa3f7" stroke-width="1.5"/><text x="170" y="42" text-anchor="middle" fill="#4fa3f7" font-size="9">C1 Atlas</text>
+  <rect x="150" y="46" width="40" height="6" rx="2" fill="#0b2040" stroke="#1a3050" stroke-width="1"/>
+  <rect x="130" y="52" width="80" height="16" rx="4" fill="#1e3a6e" stroke="#4fa3f7" stroke-width="1.5"/><text x="170" y="64" text-anchor="middle" fill="#4fa3f7" font-size="9">C2 Axis</text>
+  <rect x="150" y="68" width="40" height="6" rx="2" fill="#0b2040" stroke="#1a3050" stroke-width="1"/>
+  <rect x="130" y="74" width="80" height="14" rx="4" fill="#1e3a6e" stroke="#4fa3f7" stroke-width="1.5"/><text x="170" y="85" text-anchor="middle" fill="#4fa3f7" font-size="8">C3</text>
+  <rect x="150" y="88" width="40" height="5" rx="2" fill="#0b2040"/>
+  <rect x="130" y="93" width="80" height="14" rx="4" fill="#1e3a6e" stroke="#4fa3f7" stroke-width="1.5"/><text x="170" y="104" text-anchor="middle" fill="#4fa3f7" font-size="8">C4</text>
+  <rect x="150" y="107" width="40" height="5" rx="2" fill="#0b2040"/>
+  <rect x="130" y="112" width="80" height="14" rx="4" fill="#1e3a6e" stroke="#4fa3f7" stroke-width="1.5"/><text x="170" y="123" text-anchor="middle" fill="#4fa3f7" font-size="8">C5</text>
+  <rect x="150" y="126" width="40" height="5" rx="2" fill="#0b2040"/>
+  <rect x="130" y="131" width="80" height="14" rx="4" fill="#1e3a6e" stroke="#4fa3f7" stroke-width="1.5"/><text x="170" y="142" text-anchor="middle" fill="#4fa3f7" font-size="8">C6</text>
+  <rect x="150" y="145" width="40" height="5" rx="2" fill="#0b2040"/>
+  <rect x="130" y="150" width="80" height="14" rx="4" fill="#1e3a6e" stroke="#4fa3f7" stroke-width="1.5"/><text x="170" y="161" text-anchor="middle" fill="#4fa3f7" font-size="8">C7</text>
+  <text x="170" y="182" text-anchor="middle" fill="#34d399" font-size="11" font-weight="bold">BWS (T1–T12)</text>
+  <rect x="125" y="187" width="90" height="11" rx="3" fill="#0d3d2f" stroke="#34d399" stroke-width="1.5"/><text x="170" y="196" text-anchor="middle" fill="#34d399" font-size="7">T1</text>
+  <rect x="125" y="200" width="90" height="11" rx="3" fill="#0d3d2f" stroke="#34d399" stroke-width="1.5"/><text x="170" y="209" text-anchor="middle" fill="#34d399" font-size="7">T2–T4</text>
+  <rect x="125" y="213" width="90" height="11" rx="3" fill="#0d3d2f" stroke="#34d399" stroke-width="1.5"/><text x="170" y="222" text-anchor="middle" fill="#34d399" font-size="7">T5–T8</text>
+  <rect x="125" y="226" width="90" height="11" rx="3" fill="#0d3d2f" stroke="#34d399" stroke-width="1.5"/><text x="170" y="235" text-anchor="middle" fill="#34d399" font-size="7">T9–T12</text>
+  <text x="170" y="254" text-anchor="middle" fill="#f7c948" font-size="11" font-weight="bold">LWS (L1–L5)</text>
+  <rect x="120" y="258" width="100" height="14" rx="4" fill="#2d1f00" stroke="#f7c948" stroke-width="2"/><text x="170" y="268" text-anchor="middle" fill="#f7c948" font-size="8">L1–L2</text>
+  <rect x="120" y="274" width="100" height="14" rx="4" fill="#2d1f00" stroke="#f7c948" stroke-width="2"/><text x="170" y="284" text-anchor="middle" fill="#f7c948" font-size="8">L3</text>
+  <rect x="120" y="290" width="100" height="14" rx="4" fill="#2d1f00" stroke="#f7c948" stroke-width="2"/><text x="170" y="300" text-anchor="middle" fill="#f7c948" font-size="8">L4–L5</text>
+  <path d="M125,308 Q140,316 170,318 Q200,316 215,308 Q210,303 170,305 Q130,303 125,308Z" fill="#3d1a00" stroke="#fb923c" stroke-width="2"/>
+  <text x="170" y="314" text-anchor="middle" fill="#fb923c" font-size="8">Sakrum + Coccyx</text>
+</svg>`,
+
+  shoulderJoint: `<svg viewBox="0 0 400 220" aria-label="Schultergelenk Anatomie" role="img" style="width:100%;max-width:400px;display:block;margin:0 auto">
+  <title>Schultergelenk</title>
+  <rect width="400" height="220" fill="#060e1c" rx="8"/>
+  <path d="M60,50 Q80,80 85,130 Q80,160 100,180 L180,180 L185,160 Q190,120 175,90 Q160,65 140,50Z" fill="#1a2a45" stroke="#4fa3f7" stroke-width="2"/>
+  <text x="110" y="100" text-anchor="middle" fill="#4fa3f7" font-size="9">Scapula</text>
+  <path d="M165,75 Q185,105 183,148 Q170,162 157,160 Q148,145 150,110 Q152,82 165,75Z" fill="#1e3a6e" stroke="#4fa3f7" stroke-width="2"/>
+  <path d="M163,74 Q190,104 188,150" fill="none" stroke="#f7c948" stroke-width="5" stroke-linecap="round" opacity="0.8"/>
+  <text x="198" y="84" fill="#f7c948" font-size="9">Labrum</text>
+  <circle cx="255" cy="115" r="60" fill="#2d3d5a" stroke="#34d399" stroke-width="2.5"/>
+  <text x="255" y="108" text-anchor="middle" fill="#34d399" font-size="9">Humerus-</text>
+  <text x="255" y="120" text-anchor="middle" fill="#34d399" font-size="9">kopf (konvex)</text>
+  <path d="M208,60 Q235,45 265,55 Q285,65 295,85" fill="none" stroke="#a78bfa" stroke-width="6" stroke-linecap="round" opacity="0.7"/>
+  <text x="235" y="42" fill="#a78bfa" font-size="9">Rotatorenmanschette</text>
+  <ellipse cx="255" cy="58" rx="30" ry="8" fill="#f7294820" stroke="#f87171" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <text x="295" y="56" fill="#f87171" font-size="8">Bursa subacromialis</text>
+  <path d="M195,45 Q235,30 290,40 Q305,50 295,65 Q275,55 235,52 Q210,50 195,45Z" fill="#1a3050" stroke="#5a7899" stroke-width="2"/>
+  <text x="240" y="48" text-anchor="middle" fill="#5a7899" font-size="8">Acromion</text>
+  <text x="10" y="212" fill="#f7c948" font-size="8">Kapselmuster: AR größer ABD größer IR</text>
+</svg>`,
+
+  kneeJoint: `<svg viewBox="0 0 380 240" aria-label="Kniegelenk Anatomie" role="img" style="width:100%;max-width:380px;display:block;margin:0 auto">
+  <title>Kniegelenk</title>
+  <rect width="380" height="240" fill="#060e1c" rx="8"/>
+  <ellipse cx="145" cy="75" rx="45" ry="35" fill="#1a3050" stroke="#4fa3f7" stroke-width="2"/>
+  <ellipse cx="235" cy="75" rx="45" ry="35" fill="#1a3050" stroke="#4fa3f7" stroke-width="2"/>
+  <text x="145" y="45" text-anchor="middle" fill="#4fa3f7" font-size="8">Med. Kondylus</text>
+  <text x="235" y="45" text-anchor="middle" fill="#4fa3f7" font-size="8">Lat. Kondylus</text>
+  <text x="190" y="30" text-anchor="middle" fill="#4fa3f7" font-size="10" font-weight="bold">Femur</text>
+  <ellipse cx="190" cy="60" rx="20" ry="14" fill="#2d4070" stroke="#a78bfa" stroke-width="2"/>
+  <text x="190" y="64" text-anchor="middle" fill="#a78bfa" font-size="8">Patella</text>
+  <path d="M110,112 Q145,105 175,112 Q145,120 110,112Z" fill="#065f46" stroke="#34d399" stroke-width="2"/>
+  <text x="95" y="130" fill="#34d399" font-size="8">Med. Meniskus</text>
+  <path d="M205,108 Q235,102 265,108 Q235,116 205,108Z" fill="#065f46" stroke="#34d399" stroke-width="2"/>
+  <text x="255" y="125" fill="#34d399" font-size="8">Lat. Meniskus</text>
+  <line x1="165" y1="112" x2="215" y2="90" stroke="#f87171" stroke-width="3"/>
+  <text x="160" y="108" fill="#f87171" font-size="8">VKB</text>
+  <line x1="195" y1="112" x2="175" y2="88" stroke="#fb923c" stroke-width="3"/>
+  <text x="197" y="108" fill="#fb923c" font-size="8">HKB</text>
+  <line x1="100" y1="90" x2="98" y2="155" stroke="#f7c948" stroke-width="3"/>
+  <text x="75" y="120" fill="#f7c948" font-size="8">MCL</text>
+  <line x1="278" y1="88" x2="280" y2="152" stroke="#f7c948" stroke-width="3"/>
+  <text x="285" y="118" fill="#f7c948" font-size="8">LCL</text>
+  <rect x="100" y="140" width="180" height="30" rx="6" fill="#1a3050" stroke="#4fa3f7" stroke-width="2"/>
+  <text x="190" y="159" text-anchor="middle" fill="#4fa3f7" font-size="10" font-weight="bold">Tibia</text>
+  <path d="M265,148 Q300,130 285,110" fill="none" stroke="#f472b6" stroke-width="2"/>
+  <polygon points="285,110 278,118 288,117" fill="#f472b6"/>
+  <text x="298" y="138" fill="#f472b6" font-size="8">Screw-Home</text>
+  <text x="10" y="220" fill="#f7c948" font-size="9">Kapselmuster: Flexion größer Extension</text>
+  <text x="10" y="232" fill="#5a7899" font-size="8">VKB = Lig. cruciatum ant. · HKB = Lig. cruciatum post.</text>
+</svg>`,
+
+  neurodynamics: `<svg viewBox="0 0 460 200" aria-label="Neurodynamische Tests SLR und ULTT" role="img" style="width:100%;max-width:460px;display:block;margin:0 auto">
+  <title>Neurodynamische Tests</title>
+  <rect width="460" height="200" fill="#060e1c" rx="8"/>
+  <text x="110" y="20" text-anchor="middle" fill="#34d399" font-size="11" font-weight="bold">SLR / Lasègue</text>
+  <rect x="20" y="80" width="180" height="30" rx="15" fill="#1e3a1a" stroke="#34d399" stroke-width="2"/>
+  <circle cx="195" cy="95" r="18" fill="#1e3a1a" stroke="#34d399" stroke-width="2"/>
+  <line x1="80" y1="80" x2="45" y2="38" stroke="#34d399" stroke-width="10" stroke-linecap="round"/>
+  <rect x="22" y="30" width="28" height="16" rx="4" fill="#065f46" stroke="#00d4aa" stroke-width="2"/>
+  <line x1="80" y1="78" x2="46" y2="36" stroke="#f87171" stroke-width="3" stroke-dasharray="5,3" opacity="0.8"/>
+  <text x="22" y="28" fill="#f87171" font-size="8">N. ischiadicus</text>
+  <path d="M80,80 Q75,60 68,55" fill="none" stroke="#f7c948" stroke-width="1.5"/>
+  <text x="50" y="55" fill="#f7c948" font-size="9">45–70°</text>
+  <text x="25" y="162" fill="#5a7899" font-size="8">Positiv: Ausstrahlung L4–S1</text>
+  <text x="350" y="20" text-anchor="middle" fill="#a78bfa" font-size="11" font-weight="bold">ULTT 1 (N. medianus)</text>
+  <rect x="250" y="90" width="100" height="60" rx="10" fill="#1e1060" stroke="#a78bfa" stroke-width="2"/>
+  <circle cx="355" cy="80" r="18" fill="#1e1060" stroke="#a78bfa" stroke-width="2"/>
+  <line x1="250" y1="110" x2="230" y2="130" stroke="#a78bfa" stroke-width="6" stroke-linecap="round"/>
+  <line x1="230" y1="130" x2="215" y2="150" stroke="#a78bfa" stroke-width="5" stroke-linecap="round"/>
+  <rect x="205" y="148" width="22" height="14" rx="4" fill="#2d1b69" stroke="#c4b5fd" stroke-width="1.5"/>
+  <path d="M250,110 Q238,135 220,152" fill="none" stroke="#f87171" stroke-width="2.5" stroke-dasharray="5,3"/>
+  <text x="195" y="178" fill="#f87171" font-size="8">N. medianus</text>
+  <text x="245" y="172" fill="#5a7899" font-size="8">ScABD + AR + EE + DE</text>
+</svg>`,
+
+  traction: `<svg viewBox="0 0 400 180" aria-label="Traktionstechniken Grad I bis III" role="img" style="width:100%;max-width:400px;display:block;margin:0 auto">
+  <title>Traktion Kaltenborn</title>
+  <rect width="400" height="180" fill="#060e1c" rx="8"/>
+  <text x="200" y="18" text-anchor="middle" fill="#dde8f5" font-size="11" font-weight="bold">Traktion nach Kaltenborn</text>
+  <text x="200" y="30" text-anchor="middle" fill="#5a7899" font-size="9">rechtwinklig zur Behandlungsebene</text>
+  <ellipse cx="55" cy="75" rx="28" ry="22" fill="#1a3050" stroke="#34d399" stroke-width="2"/>
+  <ellipse cx="55" cy="115" rx="28" ry="22" fill="#1a3050" stroke="#34d399" stroke-width="2"/>
+  <text x="55" y="165" text-anchor="middle" fill="#34d399" font-size="10" font-weight="bold">Grad I</text>
+  <text x="55" y="175" text-anchor="middle" fill="#34d399" font-size="8">Pikierung</text>
+  <ellipse cx="175" cy="75" rx="28" ry="22" fill="#1a3050" stroke="#f7c948" stroke-width="2"/>
+  <ellipse cx="175" cy="123" rx="28" ry="22" fill="#1a3050" stroke="#f7c948" stroke-width="2"/>
+  <line x1="155" y1="97" x2="155" y2="101" stroke="#f7c948" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <line x1="195" y1="97" x2="195" y2="101" stroke="#f7c948" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <line x1="175" y1="53" x2="175" y2="43" stroke="#f7c948" stroke-width="2"/>
+  <polygon points="175,40 170,47 180,47" fill="#f7c948"/>
+  <line x1="175" y1="145" x2="175" y2="155" stroke="#f7c948" stroke-width="2"/>
+  <polygon points="175,158 170,151 180,151" fill="#f7c948"/>
+  <text x="175" y="165" text-anchor="middle" fill="#f7c948" font-size="10" font-weight="bold">Grad II</text>
+  <text x="175" y="175" text-anchor="middle" fill="#f7c948" font-size="8">Straffen</text>
+  <ellipse cx="295" cy="75" rx="28" ry="22" fill="#1a3050" stroke="#f87171" stroke-width="2"/>
+  <ellipse cx="295" cy="135" rx="28" ry="22" fill="#1a3050" stroke="#f87171" stroke-width="2"/>
+  <line x1="275" y1="97" x2="275" y2="113" stroke="#f87171" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <line x1="315" y1="97" x2="315" y2="113" stroke="#f87171" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <line x1="295" y1="53" x2="295" y2="38" stroke="#f87171" stroke-width="2"/>
+  <polygon points="295,35 290,43 300,43" fill="#f87171"/>
+  <line x1="295" y1="157" x2="295" y2="172" stroke="#f87171" stroke-width="2"/>
+  <polygon points="295,175 290,167 300,167" fill="#f87171"/>
+  <text x="295" y="165" text-anchor="middle" fill="#f87171" font-size="10" font-weight="bold">Grad III</text>
+  <text x="295" y="175" text-anchor="middle" fill="#f87171" font-size="8">Dehnung</text>
+</svg>`,
+
+  hipJoint: `<svg viewBox="0 0 380 220" aria-label="Hüftgelenk Anatomie FAI" role="img" style="width:100%;max-width:380px;display:block;margin:0 auto">
+  <title>Hüftgelenk</title>
+  <rect width="380" height="220" fill="#060e1c" rx="8"/>
+  <path d="M60,40 Q100,20 190,25 Q280,20 320,40 Q340,80 320,120 Q280,140 190,145 Q100,140 60,120 Q40,80 60,40Z" fill="#1a2a45" stroke="#4fa3f7" stroke-width="2"/>
+  <text x="190" y="80" text-anchor="middle" fill="#4fa3f7" font-size="11" font-weight="bold">Pelvis / Becken</text>
+  <circle cx="105" cy="130" r="38" fill="#0b1628" stroke="#f7c948" stroke-width="2"/>
+  <circle cx="105" cy="130" r="42" fill="none" stroke="#f7c948" stroke-width="5" stroke-dasharray="12,6" opacity="0.6"/>
+  <text x="55" y="120" fill="#f7c948" font-size="8">Labrum</text>
+  <circle cx="105" cy="130" r="30" fill="#2d3d5a" stroke="#34d399" stroke-width="2.5"/>
+  <text x="105" y="128" text-anchor="middle" fill="#34d399" font-size="9">Femur-</text>
+  <text x="105" y="140" text-anchor="middle" fill="#34d399" font-size="9">kopf</text>
+  <line x1="105" y1="160" x2="120" y2="200" stroke="#34d399" stroke-width="8" stroke-linecap="round"/>
+  <text x="128" y="210" fill="#34d399" font-size="9">Schenkelhals</text>
+  <circle cx="265" cy="120" r="35" fill="#2d3d5a" stroke="#f87171" stroke-width="2"/>
+  <path d="M255,88 Q285,82 295,100" fill="#f87171" stroke="#f87171" stroke-width="1" opacity="0.7"/>
+  <text x="265" y="116" text-anchor="middle" fill="#f87171" font-size="9">CAM-FAI</text>
+  <text x="265" y="170" text-anchor="middle" fill="#f87171" font-size="8">Femoroacet. Impingement</text>
+  <text x="10" y="210" fill="#f7c948" font-size="9">Kapselmuster: IR größer Flexion größer AR</text>
+</svg>`
+};
+
+// ── KAPITEL & BEGRIFFE ─────────────────────────────────
+const CHAPTERS = {
+  neurobiologie: [
+    {
+      id: "neuron-struktur",
+      title: "Das Neuron – Struktur und Funktion",
+      icon: "⚡",
+      svgKey: "neuron",
+      svgCaption: "Anatomischer Aufbau eines Neurons mit Dendrit, Soma (Perikaryon), Axon, Myelinscheide, Ranvier-Schnürringen und Boutons terminaux",
+      sections: [
+        { subtitle: "Grundstruktur des Neurons", text: "Das Neuron (Nervenzelle) ist die funktionelle Grundeinheit des Nervensystems. Es besteht aus drei Hauptteilen: dem Zellkörper (Soma/Perikaryon), den Dendriten und dem Axon. Das Soma enthält den Zellkern (Nucleus) und ist das Stoffwechselzentrum der Zelle. Die Dendriten sind baumförmige Fortsätze, die afferente, also eingehende Signale empfangen. Das Axon leitet efferente, also ausgehende Signale weiter und kann von einer Myelinscheide umgeben sein. Am Axonende befinden sich die Endknöpfchen (Boutons terminaux), die synaptische Vesikel mit Neurotransmittern enthalten." },
+        { subtitle: "Myelinisierung und Faserklassifikation", text: "Die Myelinscheide besteht im PNS aus Schwann-Zellen und im ZNS aus Oligodendrozyten. Sie erhöht die Leitungsgeschwindigkeit durch saltatorische Erregungsleitung an den Ranvier-Schnürringen erheblich. Aα-Fasern (Ia/Ib): Dickste Fasern, 70–120 m/s, Propriozeption (Muskelspindeln, Golgi-Sehnenorgane). Aβ-Fasern (II): 30–70 m/s, Berührungs- und Drucksensoren. Aδ-Fasern (III): 5–30 m/s, schneller Schmerz, Temperatur. C-Fasern (IV): 0,5–2 m/s, langsamer dumpfer Schmerz, Juckreiz, Temperatur." },
+        { subtitle: "Glia-Zellen", text: "Gliazellen erfüllen wichtige Stütz- und Versorgungsfunktionen. Astrozyten: Stoffwechselversorgung der Neurone, Blut-Hirn-Schranke. Oligodendrozyten (ZNS) und Schwann-Zellen (PNS): Myelinbildung. Mikroglia: Immunzellen des ZNS, reagieren auf Entzündung. Ependymzellen: kleiden die Ventrikel aus und produzieren Liquor cerebrospinalis." }
+      ],
+      terms: [
+        { colloquial: "Nervenzelle", latin: "Neuron / Neurocytus" },
+        { colloquial: "Zellkörper", latin: "Soma / Perikaryon" },
+        { colloquial: "Zellkern", latin: "Nucleus" },
+        { colloquial: "Axon-Endknöpfchen", latin: "Bouton terminal / Terminale Endigung" },
+        { colloquial: "Empfängerfortsatz", latin: "Dendrit" },
+        { colloquial: "Leitungsfortsatz", latin: "Axon / Neurit" },
+        { colloquial: "Markscheide", latin: "Myelin / Myelinscheide" },
+        { colloquial: "Einschnürungen der Markscheide", latin: "Ranvier-Schnürringe / Nodi Ranvieri" },
+        { colloquial: "Hirnwasser", latin: "Liquor cerebrospinalis" },
+        { colloquial: "Stützzelle des ZNS", latin: "Astrozyt / Neuroglia" },
+        { colloquial: "Markscheidenbildner ZNS", latin: "Oligodendrozyt" },
+        { colloquial: "Markscheidenbildner PNS", latin: "Schwann-Zelle" },
+        { colloquial: "Immunzelle des Gehirns", latin: "Mikroglia / Mikrogliocytus" },
+      ]
+    },
+    {
+      id: "aktionspotenzial",
+      title: "Aktionspotenzial & Erregungsleitung",
+      icon: "🔋",
+      svgKey: "actionPotential",
+      svgCaption: "Grafische Darstellung des Aktionspotenzials: Ruhepotenzial -70mV, Schwellenwert -55mV, Peak +30mV, Repolarisation, Hyperpolarisation und Rückkehr zur Ruhe",
+      sections: [
+        { subtitle: "Ruhepotenzial", text: "Das Ruhepotenzial beträgt etwa –70 mV (intrazellulär negativ). Es entsteht durch die ungleiche Ionenverteilung: Die Natrium-Kalium-ATPase pumpt aktiv 3 Na⁺ heraus und 2 K⁺ hinein. Kalium-Leckkanäle erlauben K⁺-Ausstrom entlang des Konzentrationsgradienten. Das Gleichgewicht aus Diffusionsgradient und elektrischem Gegenpotenzial bestimmt das Membranpotenzial (Nernst-Gleichung). Für K⁺ liegt das Gleichgewichtspotenzial bei ca. –90 mV, für Na⁺ bei ca. +60 mV." },
+        { subtitle: "Ablauf des Aktionspotenzials", text: "1. Depolarisation: Ein Reiz öffnet spannungsgesteuerte Na⁺-Kanäle, Na⁺ strömt ein, das Potenzial steigt bis ca. +30 mV. Der Schwellenwert liegt bei ca. –55 mV (Alles-oder-Nichts-Gesetz). 2. Repolarisation: Na⁺-Kanäle inaktivieren, spannungsgesteuerte K⁺-Kanäle öffnen, K⁺ strömt aus, Potenzial sinkt zurück. 3. Hyperpolarisation (Nachpotenzial): K⁺-Kanäle schließen mit Verzögerung, das Potenzial unterschreitet kurz den Ruhewert. 4. Refraktärzeit: Absolute Refraktärzeit – kein neues AP möglich; Relative Refraktärzeit – nur durch überschwelligen Reiz auslösbar." },
+        { subtitle: "Saltatorische Erregungsleitung", text: "Bei myelinisierten Fasern springt das Aktionspotenzial von Ranvier-Schnürring zu Schnürring. Dies erhöht die Leitungsgeschwindigkeit um den Faktor 50 gegenüber marklosen Fasern und spart Energie, da aktive Ionenpumpen nur an den Schnürringen nötig sind. Klinische Relevanz: Multiple Sklerose (MS) zerstört die Myelinscheide (Demyelinisierung) → verlangsamte, blockierte Erregungsleitung." }
+      ],
+      terms: [
+        { colloquial: "Ruhespannung der Zellmembran", latin: "Ruhepotenzial / Membranruhepotenzial" },
+        { colloquial: "Nervenimpuls", latin: "Aktionspotenzial (AP)" },
+        { colloquial: "Erregung der Zelle", latin: "Depolarisation" },
+        { colloquial: "Rückkehr zur Ruhe", latin: "Repolarisation" },
+        { colloquial: "Überschießende Ruhestellung", latin: "Hyperpolarisation / Nachpotenzial" },
+        { colloquial: "Erholungsphase", latin: "Refraktärzeit / Refraktärperiode" },
+        { colloquial: "Springende Erregungsleitung", latin: "Saltatorische Erregungsleitung" },
+        { colloquial: "Alles-oder-Nichts-Reaktion", latin: "All-or-None-Prinzip" },
+        { colloquial: "Markscheidenabbau (Krankheit)", latin: "Demyelinisierung (z.B. Multiple Sklerose)" },
+        { colloquial: "Natrium-Kalium-Pumpe", latin: "Na⁺/K⁺-ATPase" },
+        { colloquial: "Ionenkanal (spannungsgesteuert)", latin: "Voltage-gated Ion Channel (VGSC/VGKC)" },
+      ]
+    },
+    {
+      id: "synapse",
+      title: "Synapse & Neurotransmitter",
+      icon: "🔗",
+      svgKey: "synapse",
+      svgCaption: "Chemische Synapse: präsynaptische Endigung mit Vesikeln, Ca2+-Einstrom, Exozytose, synaptischer Spalt und postsynaptische Rezeptoren",
+      sections: [
+        { subtitle: "Aufbau der chemischen Synapse", text: "Die chemische Synapse besteht aus: der präsynaptischen Endigung (Bouton terminal) mit synaptischen Vesikeln, dem synaptischen Spalt (20–50 nm) und der postsynaptischen Membran mit spezifischen Rezeptoren. Ankunft eines Aktionspotenzials → spannungsgesteuerte Ca²⁺-Kanäle öffnen → Ca²⁺-Einstrom → Vesikel-Exozytose → Neurotransmitter-Freisetzung in den Spalt → Bindung an Rezeptoren → Öffnung von Ionenkanälen oder intrazelluläre Signalkaskaden." },
+        { subtitle: "Wichtige Neurotransmitter", text: "Glutamat: Wichtigster exzitatorischer NT im ZNS; bindet an AMPA-, NMDA- und Kainat-Rezeptoren; zentral für LTP und Lernprozesse. GABA (Gamma-Aminobuttersäure): Wichtigster inhibitorischer NT im ZNS; GABA-A: ionotrop (Cl⁻-Kanal); GABA-B: metabotrop. Glycin: Inhibitorisch, besonders im Rückenmark und Hirnstamm. Acetylcholin (ACh): Neuromuskuläre Endplatte, gesamtes parasympathisches NS, ZNS (Kognition). Dopamin: Belohnung, Motorik (Basalganglien), Motivation. Serotonin: Stimmung, Schlaf, Schmerzmodulation. Noradrenalin: Sympathikus, Wachheit, Aufmerksamkeit. Substanz P: Schmerzübertragung (Nozizeption). Enkephaline/Endorphine/Dynorphine: Endogene Opioide, Schmerzmodulation." },
+        { subtitle: "Postsynaptische Potenziale & Summation", text: "Exzitatorische postsynaptische Potenziale (EPSP): Depolarisierung der Postsynapse → erhöhte Feuerwahrscheinlichkeit. Inhibitorische postsynaptische Potenziale (IPSP): Hyperpolarisierung → erniedrigte Feuerwahrscheinlichkeit. Räumliche Summation: mehrere Synapsen feuern gleichzeitig. Zeitliche Summation: eine Synapse feuert in rascher Folge." }
+      ],
+      terms: [
+        { colloquial: "Nerven-Verbindungsstelle", latin: "Synapse" },
+        { colloquial: "Überträgerstoff", latin: "Neurotransmitter / Transmitter" },
+        { colloquial: "Botenstoff-Bläschen", latin: "Synaptische Vesikel" },
+        { colloquial: "Spalt zwischen Nervenzellen", latin: "Synaptischer Spalt / Synapsenspalt" },
+        { colloquial: "Signalausstoß", latin: "Exozytose" },
+        { colloquial: "Erregender Postsynapsen-Reiz", latin: "EPSP (Exzitatorisches postsynaptisches Potenzial)" },
+        { colloquial: "Hemmender Postsynapsen-Reiz", latin: "IPSP (Inhibitorisches postsynaptisches Potenzial)" },
+        { colloquial: "Körpereigene Schmerzmittel", latin: "Endorphine / Enkephaline / Dynorphine (endogene Opioide)" },
+        { colloquial: "Beruhigungs-Botenstoff", latin: "GABA (Gamma-Aminobuttersäure)" },
+        { colloquial: "Erregender Hauptbotenstoff ZNS", latin: "Glutamat (exzitatorischer Neurotransmitter)" },
+        { colloquial: "Muskelaktivierungs-Botenstoff", latin: "Acetylcholin (ACh)" },
+        { colloquial: "Ionenkanal-Rezeptor", latin: "Ionotroper Rezeptor (z.B. AMPA, NMDA, GABA-A)" },
+        { colloquial: "G-Protein-Rezeptor", latin: "Metabotroper Rezeptor (GPCR, z.B. GABA-B, Dopamin-R)" },
+      ]
+    },
+    {
+      id: "nervensystem",
+      title: "Gliederung des Nervensystems",
+      icon: "🌐",
+      svgKey: null,
+      svgCaption: null,
+      sections: [
+        { subtitle: "Zentralnervensystem (ZNS)", text: "Das ZNS umfasst Gehirn (Encephalon) und Rückenmark (Medulla spinalis). Das Gehirn gliedert sich in: Großhirn (Telencephalon/Cerebrum) mit Cortex (grauer Kortex, 6 Schichten) und subkortikalen Strukturen (Basalganglien, limbisches System). Zwischenhirn (Diencephalon) mit Thalamus (sensorisches Tor) und Hypothalamus (Homöostase, Hormonkontrolle). Kleinhirn (Cerebellum) mit Koordination und Gleichgewicht. Hirnstamm (Truncus encephali): Mesencephalon, Pons und Medulla oblongata mit lebenswichtigen Zentren." },
+        { subtitle: "Peripheres und autonomes Nervensystem", text: "Das PNS umfasst alle Nerven außerhalb von Gehirn und Rückenmark. Somatisches NS: willkürliche Motorik und bewusste Sensorik (12 Hirnnervenpaare, 31 Spinalnervenwurzelpaare). Autonomes (vegetatives) NS: unwillkürliche Regulation. Sympathikus: thorakolumbal (T1–L2), 'fight or flight', Noradrenalin. Parasympathikus: kraniosakral (Hirnnerven III, VII, IX, X + S2–S4), 'rest and digest', Acetylcholin. Enterisches NS: 'Bauchhirn', eigenständige Innervation des GI-Trakts." },
+        { subtitle: "Wichtige Hirnnerven für die Physiotherapie", text: "N. trigeminus (V): Sensibilität Gesicht, Kaumuskulatur, Kornealreflex. N. facialis (VII): Mimische Muskulatur, Geschmack, Schließmuskel Auge/Mund. N. vagus (X): Parasympathikus Herz/Lunge/Darm, Stimmlippen, Schlucken. N. accessorius (XI): M. sternocleidomastoideus und M. trapezius – relevant bei HWS-Therapie. N. hypoglossus (XII): Zungenmuskulatur – relevant bei Schlucktherapie." }
+      ],
+      terms: [
+        { colloquial: "Gehirn", latin: "Encephalon / Cerebrum" },
+        { colloquial: "Rückenmark", latin: "Medulla spinalis" },
+        { colloquial: "Großhirn", latin: "Telencephalon / Cerebrum" },
+        { colloquial: "Hirnrinde (grau)", latin: "Cortex cerebri" },
+        { colloquial: "Kleinhirn", latin: "Cerebellum" },
+        { colloquial: "Hirnstamm", latin: "Truncus encephali" },
+        { colloquial: "Verlängertes Mark", latin: "Medulla oblongata" },
+        { colloquial: "Brücke (Hirnteil)", latin: "Pons (Varolii)" },
+        { colloquial: "Zwischenhirn", latin: "Diencephalon" },
+        { colloquial: "Sehhügel / Schaltstelle", latin: "Thalamus" },
+        { colloquial: "Hormon- und Homöostase-Zentrum", latin: "Hypothalamus" },
+        { colloquial: "Unfreiwilliges Nervensystem", latin: "Autonomes / Vegetatives Nervensystem" },
+        { colloquial: "Kampf-oder-Flucht-System", latin: "Sympathikus (thorakolumbal T1–L2)" },
+        { colloquial: "Ruhe-und-Verdauungs-System", latin: "Parasympathikus (kraniosakral)" },
+        { colloquial: "Bauchhirn", latin: "Enterisches Nervensystem (ENS)" },
+      ]
+    },
+    {
+      id: "schmerzleitung",
+      title: "Schmerzleitung & -verarbeitung",
+      icon: "🎯",
+      svgKey: "gateControl",
+      svgCaption: "Gate-Control-Theorie: Aβ-Fasern schließen das Schmerztor im Rückenmark durch Aktivierung hemmender Interneurone, C-Fasern öffnen es. Absteigende Kontrolle vom Gehirn moduliert das System.",
+      sections: [
+        { subtitle: "Nozizeptoren und periphere Sensibilisierung", text: "Nozizeptoren sind freie Nervenendigungen, die potenziell gewebsschädigende Reize registrieren: mechanisch (Druck), thermisch (>43°C oder <15°C) und chemisch (Entzündungsstoffe). Sie exprimieren Kanalproteine: TRPV1 (Hitze, Capsaicin), TRPA1 (Kälte, mechanisch), ASIC-Kanäle (Säure). Primäre Afferenzen: Aδ-Fasern vermitteln schnellen, scharfen, gut lokalisierbaren Erstschmerz. C-Fasern vermitteln langsamen, dumpfen, brennenden Zweitschmerz. Periphere Sensibilisierung: Entzündungsmediatoren (Bradykinin, Prostaglandine, Histamin, Substanz P, CGRP) senken die Reizschwelle → primäre Hyperalgesie." },
+        { subtitle: "Gate-Control-Theorie (Melzack & Wall, 1965)", text: "Das 'Schmerztor' im Hinterhorn des Rückenmarks (Substantia gelatinosa, Lamina I–II) reguliert die Schmerzweiterleitung zum Gehirn. Aβ-Fasern (Berührung) aktivieren hemmende Interneurone → hemmen die Schmerzübertragung (Tor schließt sich). C- und Aδ-Fasern hemmen diese Interneurone → erleichtern Schmerzübertragung (Tor öffnet sich). Klinische Anwendungen: TENS, Massage, Kältetherapie und Bewegung aktivieren Aβ-Fasern → Schmerzlinderung." },
+        { subtitle: "Zentrale Sensibilisierung", text: "Bei anhaltender nozizeptiver Aktivität kommt es zu zentralen Veränderungen: Wind-up (progressive Steigerung der Feuerrate von Hinterhornneuronen durch NMDA-Rezeptor-Aktivierung), Long-term Potentiation (LTP) von nozizeptiven Synapsen, Reduktion inhibitorischer Kontrolle (disinhibition). Klinische Zeichen: Allodynie (Schmerz durch normalerweise nicht-schmerzhafte Reize), Hyperalgesie (übermäßige Schmerzantwort), Spontanschmerz, ausgebreitete Schmerzen." },
+        { subtitle: "Endogene Schmerzhemmung", text: "Deszendierendes hemmendes System: PAG (periaquäduktales Grau) → RVM (rostroventromedialer Medullabereich) → Hinterhorn. Neurotransmitter: Serotonin, Noradrenalin, endogene Opioide. DNIC (Diffuse Noxious Inhibitory Controls): Ein Schmerzreiz an anderer Körperstelle hemmt Hinterhornneurone. Klinisch messbar als Conditioned Pain Modulation (CPM). Bewegungsinduzierte Analgesie: Aerobe Bewegung aktiviert endogenes Opioid-, Endocannabinoid- und serotonerges System." }
+      ],
+      terms: [
+        { colloquial: "Schmerzrezeptor", latin: "Nozizeptor" },
+        { colloquial: "Schmerzempfindung/-leitung", latin: "Nozizeption" },
+        { colloquial: "Schmerz durch harmlose Reize", latin: "Allodynie" },
+        { colloquial: "Übermäßige Schmerzreaktion", latin: "Hyperalgesie" },
+        { colloquial: "Anhaltende Schmerzsensibilisierung", latin: "Zentrale Sensibilisierung" },
+        { colloquial: "Schmerztor im Rückenmark", latin: "Gate-Control-Mechanismus (Hinterhorn / Cornu posterius)" },
+        { colloquial: "Schmerzbahn vorne-seitlich", latin: "Tractus spinothalamicus" },
+        { colloquial: "Körpereigene Schmerzdämpfung", latin: "Endogene Schmerzhemmung / Deszendierende Inhibition" },
+        { colloquial: "Entzündungsstoffe (Schmerzauslöser)", latin: "Inflammationsmediatoren (Bradykinin, Prostaglandine, Histamin, CGRP)" },
+        { colloquial: "Elektrische Schmerztherapie", latin: "TENS (transkutane elektrische Nervenstimulation)" },
+        { colloquial: "Klinische Schmerzmessung", latin: "Conditioned Pain Modulation (CPM) / DNIC" },
+        { colloquial: "Bewegungsinduzierter Schmerzabbau", latin: "Exercise-Induced Hypoalgesia (EIH)" },
+      ]
+    },
+    {
+      id: "neuroplastizitaet",
+      title: "Neuroplastizität & Motorisches Lernen",
+      icon: "🧩",
+      svgKey: null,
+      svgCaption: null,
+      sections: [
+        { subtitle: "Grundlagen der Neuroplastizität", text: "Neuroplastizität bezeichnet die Fähigkeit des Nervensystems, seine Struktur und Funktion in Reaktion auf Erfahrungen, Verletzungen oder Training zu verändern. Formen: Synaptische Plastizität (LTP, LTD), Strukturelle Plastizität (axonales Sprouting, Dendritenumbau), Kortikale Reorganisation (Remapping), Neurogenese (besonders im Hippocampus und Bulbus olfactorius). Hebb'sche Regel: 'Neurons that fire together, wire together'." },
+        { subtitle: "LTP und LTD", text: "Long-Term Potentiation (LTP): Anhaltende Verstärkung synaptischer Übertragung nach hochfrequenter Stimulation. NMDA-Rezeptor-abhängig: Mg²⁺-Block wird durch gleichzeitige Depolarisation der Postsynapse gehoben → Ca²⁺-Einstrom → Aktivierung von Kinasen (CaMKII, PKA) → AMPA-Rezeptor-Insertion → strukturelle Änderungen. Long-Term Depression (LTD): Anhaltende Abschwächung synaptischer Übertragung nach niedrigfrequenter Stimulation." },
+        { subtitle: "Klinische Relevanz und Motorisches Lernen", text: "Kortikale Reorganisation (Remapping): Nach Verletzung oder Amputation zeigt der sensorimotorische Kortex plastische Veränderungen. Bei chronischen Schmerzen: maladaptive Plastizität → veränderte Körperrepräsentation. Therapeutische Nutzung: Spiegeltherapie bei CRPS und nach Amputationen, Graded Motor Imagery (GMI). Stadien des motorischen Lernens (Fitts & Posner): Kognitives Stadium → Assoziatives Stadium → Autonomes Stadium." }
+      ],
+      terms: [
+        { colloquial: "Anpassungsfähigkeit des Gehirns", latin: "Neuroplastizität / Neuronale Plastizität" },
+        { colloquial: "Langzeitverstärkung", latin: "Long-Term Potentiation (LTP)" },
+        { colloquial: "Langzeithemmung", latin: "Long-Term Depression (LTD)" },
+        { colloquial: "Umorganisation der Hirnrinde", latin: "Kortikale Reorganisation / Cortical Remapping" },
+        { colloquial: "Neue Hirnzellen bilden", latin: "Neurogenese" },
+        { colloquial: "Bewegungslernen", latin: "Motorisches Lernen" },
+        { colloquial: "Neuaussprossung von Nervenfasern", latin: "Axonales Sprouting" },
+        { colloquial: "Gedächtnis-Verstärkerprotein", latin: "CaMKII (Calcium/Calmodulin-abhängige Kinase II)" },
+        { colloquial: "Spiegeltherapie", latin: "Mirror Visual Feedback (MVF) / Spiegeltherapie" },
+        { colloquial: "Motorische Vorstellung", latin: "Motor Imagery / Graded Motor Imagery (GMI)" },
+      ]
+    },
+    {
+      id: "reflexe",
+      title: "Reflexbögen & Propriozeption",
+      icon: "🏃",
+      svgKey: "reflexArc",
+      svgCaption: "Monosynaptischer Reflexbogen: Muskelspindel meldet Dehnung via Ia-Afferenz an alpha-Motoneuron im Rückenmark, das den Muskel aktiviert. Reziproke Inhibition hemmt gleichzeitig den Antagonisten.",
+      sections: [
+        { subtitle: "Monosynaptischer Eigenreflex", text: "Beispiel: Patellarsehnenreflex (PSR). Afferenz: Ia-Fasern aus Muskelspindeln werden durch Dehnung aktiviert → monosynaptische Verschaltung im Vorderhorn des Rückenmarks → α-Motoneuron → M. quadriceps. Klinische Bedeutung: Abgeschwächter Reflex: Läsion des afferenten oder efferenten Schenkels. Gesteigerter Reflex mit Klonus: Wegfall supraspinaler Hemmung (ZNS-Läsion = spastisches Muster). Reflexskala: 0 (fehlt) bis 4+ (Klonus)." },
+        { subtitle: "Muskelspindeln und Golgi-Sehnenorgane", text: "Muskelspindeln (Ia und II-Fasern): Registrieren Muskellänge (statisch) und Dehnungsgeschwindigkeit (dynamisch). Intrafusale Fasern werden von γ-Motoneuronen innerviert → Feineinstellung der Sensitivität (Fusimotor-System). Golgi-Sehnenorgane (Ib-Fasern): Liegen in der Sehne, messen Muskelspannung. Bei übermäßiger Spannung → Hemmung des Agonisten (autogene Inhibition) → Schutz vor Überbelastung. Klinische Nutzung: PNF-Techniken nutzen die Ib-Inhibition." },
+        { subtitle: "Propriozeption und sensomotorische Integration", text: "Propriozeptoren: Muskelspindeln, Golgi-Sehnenorgane, Gelenksrezeptoren (Ruffini-Körperchen, Pacini-Körperchen, freie Nervenendigungen), Hautrezeptoren. Verarbeitung: Kleinhirn – unbewusste Koordination, Gleichgewichtskorrektur. Thalamus → Parietalkortex (Area 1, 2, 3) – bewusste Propriozeption. Klinisch: Propriozeptives Training nach Gelenkverletzungen reduziert das Wiederverletzungsrisiko erheblich." }
+      ],
+      terms: [
+        { colloquial: "Sehnenreflex", latin: "Eigenreflex / Monosynaptischer Reflex" },
+        { colloquial: "Tiefenwahrnehmung", latin: "Propriozeption / Tiefensensibilität" },
+        { colloquial: "Muskelspindel-Nervenfaser", latin: "Ia-Afferenz / Annulospiral-Endigung" },
+        { colloquial: "Sehnen-Spannungsfühler", latin: "Golgi-Sehnenorgan (GSO) / Neurotendinöses Organ" },
+        { colloquial: "Bewegungsmotoneuron", latin: "α-Motoneuron (Alphamotoneuron)" },
+        { colloquial: "Feinjustier-Motoneuron", latin: "γ-Motoneuron (Gammamotoneuron)" },
+        { colloquial: "Koordinationszentrum", latin: "Cerebellum (Kleinhirn)" },
+        { colloquial: "Selbsthemmung", latin: "Autogene Inhibition (Ib-Hemmung)" },
+        { colloquial: "Wechselseitige Hemmung", latin: "Reziproke Inhibition (Ia-Hemmung)" },
+        { colloquial: "Druckrezeptor Gelenk", latin: "Ruffini-Körperchen / Ruffini-Endigung" },
+        { colloquial: "Beschleunigungsrezeptor", latin: "Pacini-Körperchen / Pacini-Endigung" },
+        { colloquial: "Reflexskala", latin: "Jendrassik-Skala (0–4+)" },
+      ]
+    }
+  ],
+  manuelleTherapie: [
+    {
+      id: "grundprinzipien",
+      title: "Grundprinzipien der Manuellen Therapie",
+      icon: "🤲",
+      svgKey: null,
+      svgCaption: null,
+      sections: [
+        { subtitle: "Definition und Konzepte", text: "Manuelle Therapie (MT) ist ein klinischer Ansatz, der spezifische manuelle Techniken zur Diagnose und Behandlung von Schmerz und Funktionsstörungen des Bewegungsapparates einsetzt. Grundlegende Prinzipien: Struktur und Funktion sind wechselseitig abhängig. Der Körper hat inhärente Selbstheilungstendenzen. Die Behandlung basiert immer auf dem klinischen Befund. Wichtige Konzepte: Maitland (Australien, Mobilisationsgrade, Bewegungsdiagramm), Kaltenborn-Evjenth (Norwegen, Traktion/Gleiten, Konkav-Konvex-Regel), McKenzie (Derangement, Zentralisierung), Mulligan (NAGs, SNAGs, MWM)." },
+        { subtitle: "Klinisches Reasoning und ICF", text: "Biopsychosoziales Modell: Biologische (Struktur, Pathologie), psychologische (Angstvermeidung, Katastrophisieren, Depression) und soziale (Arbeit, Familie, Kultur) Faktoren beeinflussen den Schmerz. Yellow Flags: psychosoziale Prognosefaktoren für Chronifizierung. Red Flags: Hinweise auf ernstzunehmende Pathologien (Fraktur, Tumor, Infektion, neurologische Kompression). Orange Flags: psychiatrische Faktoren. Blue Flags: arbeitsbezogene Faktoren. Black Flags: systemische Faktoren." }
+      ],
+      terms: [
+        { colloquial: "Manuelle Behandlung", latin: "Manuelle Therapie / Manualmedizin" },
+        { colloquial: "Beweglichkeitsstörung", latin: "Funktionsstörung / Dysfunktion" },
+        { colloquial: "Klinisches Denken", latin: "Klinisches Reasoning / Clinical Reasoning" },
+        { colloquial: "Psychosoziale Warnsignale", latin: "Yellow Flags" },
+        { colloquial: "Ernste Warnsignale", latin: "Red Flags / Kontraindikationen" },
+        { colloquial: "Internationale Klassifikation", latin: "ICF (International Classification of Functioning)" },
+        { colloquial: "Arbeitsbezogene Warnsignale", latin: "Blue Flags / Black Flags" },
+        { colloquial: "Psychiatrische Warnsignale", latin: "Orange Flags" },
+      ]
+    },
+    {
+      id: "arthrokinematik",
+      title: "Arthrokinematik & Osteokinematik",
+      icon: "🦴",
+      svgKey: "concavConvex",
+      svgCaption: "Konkav-Konvex-Regel: Links konvexe Gelenkfläche auf konkaver - Gleiten entgegengesetzt zur Rollbewegung. Rechts konkave auf konvexer - Gleiten in gleiche Richtung wie Rollbewegung.",
+      sections: [
+        { subtitle: "Osteokinematik", text: "Osteokinematik beschreibt die Bewegung des Knochens als Ganzes im Raum. Bewegungsebenen: Sagittalebene (Flexion/Extension), Frontalebene (Abduktion/Adduktion), Transversalebene (Rotation). Aktive ROM (AROM): durch Muskelkraft. Passive ROM (PROM): durch externen Krafteinsatz, gibt Auskunft über Gelenkkapsel und ligamentäre Strukturen. Die Differenz zwischen AROM und PROM zeigt das physiologische Bewegungsreservoir." },
+        { subtitle: "Arthrokinematik – Gelenkinterne Bewegung", text: "Arthrokinematik beschreibt die Bewegung der Gelenkflächen zueinander. Drei grundlegende Bewegungsarten: Rollen (Roll): Neue Punkte einer Fläche treffen auf neue Punkte der anderen Fläche. Gleiten (Translation): Ein Punkt einer Fläche trifft auf wechselnde Punkte der anderen Fläche. Spin (Rotation um senkrechte Achse): z.B. Radiusköpfchen bei Pro-/Supination. In der Realität treten Rollen und Gleiten immer kombiniert auf." },
+        { subtitle: "Konkav-Konvex-Regel (Kaltenborn)", text: "Konvexe Gelenkfläche auf konkaver: Das Gleiten erfolgt entgegengesetzt zur osteokinematischen Bewegungsrichtung. Beispiel: Humeruskopf (konvex) gleitet bei Abduktion nach kaudal. Konkave Gelenkfläche auf konvexer: Das Gleiten erfolgt in gleicher Richtung wie die Knochenbewegung. Beispiel: Tibia (konkav) gleitet bei Knieflexion nach dorsal. Kapselmuster nach Cyriax: Schulter AR > ABD > IR; Hüfte: IR > Flexion > AR; Knie: Flexion > Extension." }
+      ],
+      terms: [
+        { colloquial: "Gelenkinterne Bewegungslehre", latin: "Arthrokinematik" },
+        { colloquial: "Knochenbewegung im Raum", latin: "Osteokinematik" },
+        { colloquial: "Bewegungsausmaß", latin: "Range of Motion (ROM)" },
+        { colloquial: "Aktiver Bewegungsumfang", latin: "AROM (Active Range of Motion)" },
+        { colloquial: "Passiver Bewegungsumfang", latin: "PROM (Passive Range of Motion)" },
+        { colloquial: "Gelenkspiel", latin: "Joint Play / Arthrokinematisches Spiel" },
+        { colloquial: "Charakteristisches Einschränkungsmuster", latin: "Kapselmuster (nach Cyriax)" },
+        { colloquial: "Gefühl am Bewegungsende", latin: "End-Feel / Endfühl" },
+        { colloquial: "Gelenkrolle", latin: "Roll / Rollbewegung" },
+        { colloquial: "Gelenkgleitung", latin: "Translation / Gleitbewegung" },
+        { colloquial: "Gelenkdrehung um senkrechte Achse", latin: "Spin / Axiale Rotation" },
+      ]
+    },
+    {
+      id: "befunderhebung",
+      title: "Befunderhebung in der Manuellen Therapie",
+      icon: "🔍",
+      svgKey: "neurodynamics",
+      svgCaption: "Neurodynamische Tests: SLR-Test (Lasègue) für N. ischiadicus - Bein anheben bis Symptome auftreten. ULTT1 für N. medianus - Schulterabduktion, Außenrotation, Ellenbogenextension, Handgelenksextension.",
+      sections: [
+        { subtitle: "Subjektive Untersuchung (Anamnese)", text: "Body Chart: Lokalisation, Ausstrahlung, Qualität des Schmerzes (brennend, stechend, dumpf, elektrisierend). Verhalten der Symptome: 24h-Verhalten, aggravating factors (auslösende Tätigkeiten), easing factors (lindernd). Geschichte: Beginn (akut/schleichend), Mechanismus (Trauma, Überlastung), Verlauf, Vorgeschichte. OPPQ-Schema: Onset, Provocation, Palliation, Quality, Quantity. Screening für Red Flags: Nachtschmerz, ungeklärter Gewichtsverlust, Fieber, neurologische Ausfälle." },
+        { subtitle: "Objektive Untersuchung", text: "Inspektion: Haltung, Symmetrie, Muskelatrophie, Schwellung, Hautveränderungen. Aktive Bewegungsprüfung: ROM, Schmerzverhalten, Qualität (Ausweichbewegungen, Zittern). Passive Bewegungsprüfung: ROM, End-Feel, Schmerzverhalten. Isometrische Widerstandstests (Cyriax): Stark und schmerzlos = normal; schwach und schmerzlos = komplette Ruptur; schwach und schmerzhaft = partielle Läsion. Palpation: Weichteile, Gelenklinie, Knochenmarken, Triggerpunkte." },
+        { subtitle: "Neurodynamische Tests", text: "Straight Leg Raise (SLR / Lasègue): Test für N. ischiadicus, N. tibialis. Sensitivität ca. 70–90% für L4–S1-Radikulopathie. Normal: 70–90° ohne Symptome. Slump-Test: Sensitiver als SLR für zentrales NS. ULTT 1 (N. medianus): Schulterabduktion 90° + Schulteraußenrotation + Ellenbogenextension + Handgelenks-/Fingerextension + Schulterdepression + HWS-Lateralflexion kontralateral. ULTT 2b (N. radialis): Schulterdepression + Innenrotation + Ellenbogenextension. ULTT 3 (N. ulnaris): Ellenbogenflexion + Handgelenksextension/Ulnardeviation." }
+      ],
+      terms: [
+        { colloquial: "Krankengeschichte", latin: "Anamnese" },
+        { colloquial: "Körperliche Untersuchung", latin: "Klinische/Physische Untersuchung" },
+        { colloquial: "Muskel-Sehnen-Test", latin: "Isometrischer Widerstandstest (nach Cyriax)" },
+        { colloquial: "Nervendehnung prüfen", latin: "Neurodynamischer Test" },
+        { colloquial: "Ischias-Dehnungstest", latin: "Straight Leg Raise (SLR) / Lasègue-Test" },
+        { colloquial: "Armnerven-Spannungstest", latin: "Upper Limb Tension Test (ULTT)" },
+        { colloquial: "Tastuntersuchung", latin: "Palpation" },
+        { colloquial: "Schmerzstärke-Messung", latin: "NRS (Numerische Rating-Skala) / VAS (Visuelle Analogskala)" },
+        { colloquial: "Haltungsanalyse", latin: "Posturale Analyse / Statik-Untersuchung" },
+        { colloquial: "Nackenvorbeuge mit Beinhebetest", latin: "Slump-Test (Maitland)" },
+      ]
+    },
+    {
+      id: "maitland",
+      title: "Maitland-Konzept & Behandlungstechniken",
+      icon: "🎚️",
+      svgKey: "maitlandGrades",
+      svgCaption: "Maitland Mobilisationsgrade I bis V auf einem ROM-Balken: Grad I kleine Amplitude am Beginn ohne Widerstand, Grad II im schmerzfreien Mittelbereich, Grad III bis zum Widerstand, Grad IV kleine Amplitude im Widerstand, Grad V HVLA-Thrust außerhalb der physiologischen ROM.",
+      sections: [
+        { subtitle: "Mobilisationsgrade nach Maitland", text: "Grad I: Kleine Amplitude am Beginn der ROM, kaum Widerstand. Indikation: akuter Schmerz, neurophysiologische Schmerzlinderung durch Mechanorezeptoren-Aktivierung. Grad II: Große Amplitude im schmerz- und widerstandsfreien Bereich. Indikation: Schmerz mit beginnender Steifigkeit, subakut. Grad III: Große Amplitude bis zum Ende der ROM, erreicht den Widerstand. Indikation: Steifigkeit mit etwas Schmerz, subakut/chronisch. Grad IV: Kleine Amplitude am Ende der ROM im Widerstand. Indikation: Steifigkeit, kaum Schmerz, chronisch. Grad V (HVLA/Thrust): Hochgeschwindigkeits-Manipulation." },
+        { subtitle: "Bewegungsdiagramm", text: "Das Maitland-Bewegungsdiagramm visualisiert das Verhalten von Widerstand (R) und Schmerz (P) über den ROM. Achsen: X-Achse = ROM; Y-Achse = Intensität. R1: Erster Widerstandspunkt; R2: Ende der Bewegung. P1: Erster Schmerzpunkt; P2: Ende der Schmerztoleranz. Schmerzdominant (P1 vor R1) → Grad I–II. Widerstandsdominant (R1 vor P1) → Grad III–IV oder V." },
+        { subtitle: "HVLA-Manipulation", text: "Hochgeschwindigkeitsimpuls mit geringer Amplitude ('Thrust') am Ende der Gelenkmobilität (paraphysiologischer Bereich). Charakteristisches 'Knacken' = Kavitation. Wirkmechanismen: Mechanisch (Lösung von Adhäsionen, Repositionierung). Neurophysiologisch: Aktivierung von Mechanorezeptoren → Hemmung der Nozizeption, Reduktion des Muskeltonus. Absolute Kontraindikationen: Osteoporose, entzündliche Arthritis (akut), Bänderinstabilität, vaskuläre Insuffizienz, Neoplasma, Fraktur." }
+      ],
+      terms: [
+        { colloquial: "Sanfte Gelenkbewegung", latin: "Mobilisation (Grad I–IV nach Maitland)" },
+        { colloquial: "Gelenk auseinanderziehen", latin: "Traktion / Distraktion" },
+        { colloquial: "Schneller Ruck-Impuls", latin: "HVLA-Manipulation / Thrust-Technik" },
+        { colloquial: "Knacken im Gelenk", latin: "Kavitation / intraartikuläre Kavitation" },
+        { colloquial: "Gelenk-Gleitung", latin: "Translatorisches Gleiten" },
+        { colloquial: "Aufheben des Gelenkspiels", latin: "Straffen (Traktion Grad II nach Kaltenborn)" },
+        { colloquial: "Außerhalb der normalen Bewegung", latin: "Paraphysiologisch / Paraphysiologischer Bereich" },
+        { colloquial: "Widerstandsbeginn", latin: "R1 (First point of Resistance)" },
+        { colloquial: "Erster Schmerzpunkt", latin: "P1 (First point of Pain)" },
+      ]
+    },
+    {
+      id: "traktion",
+      title: "Traktionstechniken nach Kaltenborn",
+      icon: "↕️",
+      svgKey: "traction",
+      svgCaption: "Traktionstechniken Grad I bis III nach Kaltenborn: Grad I Pikierung hebt nur den normalen Kompressionsdruck auf - schmerzlindernd. Grad II Straffen hebt das Kapselspiel auf - diagnostisch. Grad III dehnt die Gelenkkapsel - therapeutisch bei Kontrakturen.",
+      sections: [
+        { subtitle: "Traktion – Grundprinzip", text: "Traktion: Gelenk wird rechtwinklig zur Behandlungsebene auseinandergezogen. Die Behandlungsebene nach Kaltenborn liegt in der Ebene der konkaven Gelenkfläche. Grad I (Pikierung): Aufheben des normalen Kompressionsdrucks, schmerzlindernd, keine Kapselanspannung. Grad II (Straffung): Aufheben des Kapselspiels – diagnostisch für das Kapselmuster, Aufheben von Mikro-Adhäsionen. Grad III (Dehnung): Dehnung der Kapsel und periartikulärer Strukturen – therapeutisch für Kontrakturen, Hypomobilität." },
+        { subtitle: "Kombination mit Gleittechniken", text: "Traktion + Gleiten parallel zur Behandlungsebene = effektivste Mobilisation bei Hypomobilität. Beispiele: HWS-Traktion in leichter Flexion (ca. 10–15°) entlastet Facettengelenke und Foramen intervertebrale. Traktionstechnik Schulter (kaudales Gleiten): entlastet subakromialen Raum, indiziert bei Impingement. Traktionstechnik Knie (distale Tibia): kombiniert mit AP-Gleiten in Flexion bei Hypomobilität. Traktionstechnik Hüfte: axialer Zug am gebeugten Hüftgelenk → reduziert Kompressionskräfte im Acetabulum." },
+        { subtitle: "Gelenk-spezifische Gleittechniken", text: "Schulter (kaudales Gleiten): Humeruskopf konvex → Gleiten kaudal bei ABD-Einschränkung (Konkav-Konvex-Regel). Knie (dorsales Gleiten der Tibia): konkave Tibia → Gleiten dorsal bei Flexions-Einschränkung. Sprunggelenk OSG: Talus konvex → Gleiten dorsal bei Dorsalflexions-Einschränkung (häufig nach Distorsion). HWS-Gleiten (transl. Mobilisation): C5/C6 laterales Gleiten zur Mobilisation von Lateralflexion und Rotation." }
+      ],
+      terms: [
+        { colloquial: "Druckaufhebung", latin: "Pikierung / Traktion Grad I (Kaltenborn)" },
+        { colloquial: "Kapselspiel-Aufhebung", latin: "Straffen / Traktion Grad II (Kaltenborn)" },
+        { colloquial: "Kapseldehnungs-Traktion", latin: "Traktion Grad III (Kaltenborn)" },
+        { colloquial: "Behandlungsfläche des Gelenks", latin: "Behandlungsebene (konkave Gelenkfläche)" },
+        { colloquial: "Behinderter Knochen bewegt", latin: "Translatorisches Gleiten (parallel zur Behandlungsebene)" },
+        { colloquial: "Schultergelenk-Entlastung", latin: "Kaudales Gleiten (Humeruskopf bei ABD-Einschränkung)" },
+      ]
+    },
+    {
+      id: "wirbelsaeule",
+      title: "Wirbelsäule – HWS, BWS, LWS & SIG",
+      icon: "🏛️",
+      svgKey: "spineAnatomy",
+      svgCaption: "Anatomie der Wirbelsäule: 7 Halswirbel C1-C7 in blau (Atlas und Axis besonders markiert), 12 Brustwirbel T1-T12 in grün, 5 Lendenwirbel L1-L5 in gelb",
+      sections: [
+        { subtitle: "Zervikalwirbelsäule (HWS)", text: "C0–C2 (Okzipitozervikaler Übergang): Atlasokkzipitalgelenk (C0/C1): Hauptbewegung Flexion/Extension (~15°). Atlantoaxialgelenk (C1/C2): Hauptbewegung Rotation (~40–45° pro Seite = 50% der Gesamt-HWS-Rotation). Dens-axis-Integrität ist entscheidend! Vorsicht bei Down-Syndrom und rheumatoider Arthritis (Densinstabilität). C2–C7 (Subaxialer Bereich): Coupled Motion: Rotation und Lateralflexion sind ipsilateral gekoppelt. Red Flags HWS: Vertebrobasiläre Insuffizienz (VBI), Myelopathie-Zeichen (Lhermitte, Finger Escape Sign), 5D und 3N." },
+        { subtitle: "Brustwirbelsäule (BWS) und Lendenwirbelsäule (LWS)", text: "BWS T1–T12: Hauptbewegung ist Rotation (Facettengelenke in der Frontalebene). Verbindung mit Rippen über Kostotransversalgelenke und Kostovertebralgelenke begrenzt Flexion/Extension. Thorakale Hypomobilität beeinflusst HWS, LWS und Schulterfunktion. Manipulation der BWS ist evidenzbasiert wirksam bei Nackenschmerz. LWS L1–L5: McKenzie-Klassifikation: Derangement-Syndrom (70%), Dysfunktions-Syndrom, Haltungs-Syndrom. Zentralisation als positives Prognoszeichen." },
+        { subtitle: "Sakroiliakalgelenk (SIG)", text: "Amphiarthrosis (straffe Syndesmose/Gelenk-Hybrid). Bewegungen: Nutation (Sakrum kippt anterior) und Counternutation. Klinische Tests: Active Straight Leg Raise Test (ASLR), Posterior Pelvic Pain Provocation Test (P4/Thigh Thrust), FABER-Test, Sacral Thrust, Compression/Distraction-Tests. Cluster nach Laslett: ≥3 von 5 Provokationstests positiv → hohe Wahrscheinlichkeit für SIG-Beteiligung." }
+      ],
+      terms: [
+        { colloquial: "Halswirbelsäule", latin: "Columna cervicalis / Pars cervicalis" },
+        { colloquial: "Brustwirbelsäule", latin: "Columna thoracica / Pars thoracica" },
+        { colloquial: "Lendenwirbelsäule", latin: "Columna lumbalis / Pars lumbalis" },
+        { colloquial: "Kreuzdarmbeingelenk", latin: "Articulatio sacroiliaca (SIG)" },
+        { colloquial: "Bandscheibe", latin: "Discus intervertebralis" },
+        { colloquial: "Bandscheibenvorfall", latin: "Diskusherniation / Prolaps" },
+        { colloquial: "Wirbelkanal-Verengung", latin: "Spinalkanalstenose" },
+        { colloquial: "Vorwärtsneigung des Kreuzbeins", latin: "Nutation (Sakrum)" },
+        { colloquial: "Gelenk zwischen Atlas und Achse", latin: "Atlantoaxialgelenk (C1/C2)" },
+        { colloquial: "Gelenkfortsatz-Gelenk", latin: "Facettengelenk / Zygapophysealgelenk" },
+        { colloquial: "Kopplungsbewegung HWS", latin: "Coupled Motion (Rotation + Lateralflexion ipsilateral)" },
+        { colloquial: "Wirbelgleitinstabilität", latin: "Spondylolisthesis" },
+        { colloquial: "Wirbelkörperspalt", latin: "Foramen intervertebrale (Nervenwurzelaustritt)" },
+        { colloquial: "Zweiter Halswirbel", latin: "Axis (C2) mit Dens axis" },
+        { colloquial: "Erster Halswirbel", latin: "Atlas (C1)" },
+      ]
+    },
+    {
+      id: "periphere-gelenke",
+      title: "Schulter, Hüfte & Kniegelenk",
+      icon: "🦾",
+      svgKey: "shoulderJoint",
+      svgCaption: "Schultergelenk mit Humeruskopf (konvex, grün), flacher Glenoidpfanne der Scapula, Labrum glenoidale (gelb), Rotatorenmanschette (violett), Bursa subacromialis und Acromion",
+      sections: [
+        { subtitle: "Schultergelenk (Articulatio glenohumeralis)", text: "Kugelgelenk mit 3 Freiheitsgraden. Das Glenoid ist klein und konkav; der Humeruskopf ist 3× größer und konvex → große Mobilität, aber geringe knöcherne Stabilität. Das Labrum glenoidale vergrößert die Gelenkfläche um ca. 50%. Kapselmuster: AR > ABD > IR. Wichtige Tests: Impingement-Tests (Neer, Hawkins-Kennedy), Instabilitätstests (Apprehension, Sulcus-Zeichen, Relocation-Test), Rotatorenmanschetten-Tests (Empty Can für Supraspinatus, Lift-off für Subscapularis, Speed für LBS). Subakromiales Impingement: M. supraspinatus/Bursa subacromialis." },
+        { subtitle: "Hüftgelenk (Articulatio coxae)", text: "Tiefes Kugelgelenk mit Labrum acetabulare. Kapselmuster: IR > Flexion > AR. FAI (femoroacetabuläres Impingement): Cam (Hügelbildung am Femurschenkelhals) oder Pincer (Überdachung des Acetabulums). FADIR-Test für Cam, FABER für SIG und Hüfte. Coxarthrose: häufigste Hüftpathologie im Erwachsenenalter, typisch Kapselmuster, Beinlängenverkürzung, Trendelenburg-Zeichen. Labrum-Riss: Klick-Phänomen, Leistenschmerz, oft bei FAI." },
+        { subtitle: "Kniegelenk (Articulatio genus)", text: "Bizondylärgelenk mit Menisken und Kreuzbändern. Kapselmuster: Flexion > Extension. Screw-Home-Mechanismus: finale Extension → automatische AR der Tibia. Tests: MCL/LCL-Stress-Tests, VKB-Tests (Lachman, anteriore Schublade, Pivot-Shift), HKB (posteriore Schublade), Meniskus-Tests (McMurray, Thessaly, Apley). Patellofemorales Schmerzsyndrom (PFSS): Q-Winkel-Erhöhung, VMO-Schwäche, Lateralisation der Patella. Gonarthrose: häufigster Gelenkverschleiß, Kapselmuster, Crepitatio, Anlaufschmerz." }
+      ],
+      terms: [
+        { colloquial: "Schultergelenk", latin: "Articulatio glenohumeralis" },
+        { colloquial: "Schulterblatt", latin: "Scapula" },
+        { colloquial: "Schulterpfanne", latin: "Cavitas glenoidalis / Glenoid" },
+        { colloquial: "Schultergelenklippe", latin: "Labrum glenoidale" },
+        { colloquial: "Hüftgelenk", latin: "Articulatio coxae / coxofemoralis" },
+        { colloquial: "Hüftpfanne", latin: "Acetabulum" },
+        { colloquial: "Kniegelenk", latin: "Articulatio genus" },
+        { colloquial: "Meniskus", latin: "Meniscus medialis / lateralis" },
+        { colloquial: "Vorderes Kreuzband", latin: "Ligamentum cruciatum anterius (VKB/LCA)" },
+        { colloquial: "Hinteres Kreuzband", latin: "Ligamentum cruciatum posterius (HKB/LCP)" },
+        { colloquial: "Kniescheibe", latin: "Patella" },
+        { colloquial: "Seitenband innen Knie", latin: "Ligamentum collaterale mediale (MCL/LCM)" },
+        { colloquial: "Seitenband außen Knie", latin: "Ligamentum collaterale laterale (LCL/LCL)" },
+        { colloquial: "Oberschenkelknochen", latin: "Femur / Os femoris" },
+        { colloquial: "Schienbein", latin: "Tibia" },
+      ]
+    },
+    {
+      id: "hueftgelenk-bild",
+      title: "Hüftgelenk-Anatomie & FAI",
+      icon: "🦵",
+      svgKey: "hipJoint",
+      svgCaption: "Hüftgelenk: Tiefer Femurkopf im Acetabulum mit Labrum acetabulare. Rechts: FAI Cam-Typ mit Hügelbildung am Schenkelhals. FADIR-Test positiv bei CAM. Kapselmuster: Innenrotation größer als Flexion größer als Außenrotation.",
+      sections: [
+        { subtitle: "Anatomie und Biomechanik", text: "Das Hüftgelenk (Articulatio coxae) ist ein Nussgelenk (Enarthrosis). Das kugelförmige Caput femoris sitzt tief im Acetabulum. Das Labrum acetabulare vertieft die Pfanne um ca. 22% und erhöht die Kongruenz. Retinakula halten die Blutversorgung des Femurkopfes aufrecht (arteria circumflexa femoris medialis). Der Femurschenkelhals bildet mit der Diaphyse den Kollodiaphysenwinkel (ca. 126°). Coxa valga (>135°): erhöhtes Luxationsrisiko. Coxa vara (<120°): erhöhte Scherkräfte." },
+        { subtitle: "Klinische Tests Hüfte", text: "FADIR (Flexion-Adduktion-Innenrotation): Test für Cam-FAI und anteriore Labrum-Läsion. Sensitivität 95%, Spezifität gering. FABER (Flexion-Abduktion-Außenrotation / Patrick-Test): Test für SIG-Pathologie, Hüftarthrose, Iliopsoas-Irritation. Thomas-Test: prüft Hüftflexions-Kontraktur (Iliopsoas). Trendelenburg-Test: prüft Abduktorenschwäche (M. gluteus medius) → positiv bei Beckenabsenkung kontralateral. Ober-Test: prüft Tractus iliotibialis-Kontraktur (Bandfaszie)." }
+      ],
+      terms: [
+        { colloquial: "Nussgelenk", latin: "Enarthrosis / Articulatio cotylica" },
+        { colloquial: "Femurkopf", latin: "Caput femoris" },
+        { colloquial: "Schenkelhals-Körper-Winkel", latin: "Kollodiaphysenwinkel (CCD-Winkel, normal 126°)" },
+        { colloquial: "Zu großer CCD-Winkel", latin: "Coxa valga (>135°)" },
+        { colloquial: "Zu kleiner CCD-Winkel", latin: "Coxa vara (<120°)" },
+        { colloquial: "Beckenschiefstand durch Schwäche", latin: "Trendelenburg-Zeichen (Gluteus-medius-Schwäche)" },
+        { colloquial: "Hüftbeugeschwäche-Test", latin: "Thomas-Test (Iliopsoas-Kontraktur)" },
+        { colloquial: "Außenrotations-/Abduktions-Test", latin: "FABER / Patrick-Test" },
+      ]
+    },
+    {
+      id: "kniegelenk-bild",
+      title: "Kniegelenk – Anatomie & Tests",
+      icon: "🦿",
+      svgKey: "kneeJoint",
+      svgCaption: "Kniegelenk mit medialem und lateralen Femurkondylus, medialem Meniskus (grün links), lateralem Meniskus (grün rechts), VKB vorderes Kreuzband (rot), HKB hinteres Kreuzband (orange), MCL und LCL Seitenbänder (gelb), Patella (violett) und Screw-Home-Mechanismus (rosa Pfeil).",
+      sections: [
+        { subtitle: "Screw-Home-Mechanismus", text: "Bei der finalen Extension (~30°–0°) rotiert die Tibia automatisch nach außen (AR) bzw. der Femur nach innen. Ursache: geometrische Asymmetrie der Femurkondylen (medialer Kondylus ist größer und länger). Physiologische Bedeutung: 'Einschrauben' des Kniegelenks → maximale ligamentäre Spannung und Stabilität in Extension → energieeffizientes Stehen. Entsperren bei Flexionsbeginn: M. popliteus rotiert Tibia nach innen. Therapeutische Relevanz: Störung des Screw-Home bei VKB-Ruptur, Meniskusläsion, arthrotischen Veränderungen." },
+        { subtitle: "Meniskus-Pathologien und Tests", text: "Menisken übernehmen 50–70% der Gewichtsübertragung, verbessern Kongruenz und Stabilität, haben schockabsorbierendes Funktion. Innerer Bereich vaskulär (heilungsfähig), äußerer Bereich avaskulär. McMurray-Test: Rotation bei Knieflexion → Meniskus-Klick oder Schmerz. Thessaly-Test (20° Flexion auf einem Bein): Sensitivität ~90% für Meniskusriss. Apley-Test: Kompression (Meniskus) vs. Distraktion (Band) in Bauchlage. O'Brien-Test für VKB: Oberschenkel fixiert, Tibia innenrotiert, dann Außenrotation → typisches Klick-Phänomen." }
+      ],
+      terms: [
+        { colloquial: "Schlussrotation Knie", latin: "Screw-Home-Mechanismus (terminale AR der Tibia)" },
+        { colloquial: "Entsperrmuskel des Knies", latin: "M. popliteus (löst die Schlussrotation)" },
+        { colloquial: "Knorpelscheiben im Knie", latin: "Menisci (Meniscus medialis et lateralis)" },
+        { colloquial: "Meniskus-Klick-Test", latin: "McMurray-Test / Thessaly-Test" },
+        { colloquial: "Schubladen-Test vorne", latin: "Anteriore Schublade / Lachman-Test (VKB)" },
+        { colloquial: "Schubladen-Test hinten", latin: "Posteriore Schublade (HKB-Test)" },
+        { colloquial: "Kreuzbandtest in Neutralstellung", latin: "Lachman-Test (sensitiver als anteriore Schublade)" },
+        { colloquial: "Kniescheiben-Verschiebung", latin: "Laterale Patellaverschiebung / J-Sign (PFSS)" },
+      ]
+    },
+    {
+      id: "neurodynamik",
+      title: "Neurodynamik & Nervenmobilisation",
+      icon: "⚙️",
+      svgKey: null,
+      svgCaption: null,
+      sections: [
+        { subtitle: "Grundlagen der Neurodynamik", text: "Neurodynamik beschreibt die mechanischen und physiologischen Eigenschaften des Nervensystems und seine Reaktion auf mechanischen Stress (Butler, 2000). Das Nervensystem ist ein mechanisches Kontinuum – von kortikalen Ursprüngen bis zu den peripheren Axonendigungen. Nervenbewegungen: Gleiten (Exkursion relativ zum umgebenden Gewebe) und Spannung (Elongation des Nervs). Double Crush Syndrom: Kompression an zwei Stellen desselben Nervs." },
+        { subtitle: "Behandlungsansätze", text: "Slider-Techniken (Nerve Gliding): Entspannung am einem Ende bei gleichzeitiger Spannung am anderen → maximales Gleiten, minimale Dehnung. Beispiel: SLR + Dorsalflexion Fuß (Spannung) + HWS-Extension (Entlastung). Tensor-Techniken: Gleichzeitige Spannung an beiden Enden → stärkere Dehnung des Nervs. Aggressiver als Slider, Indikation: Adhäsionen, chronische Zustände. Kontraindikationen: akute Radikulopathie mit starken neurologischen Symptomen, Cauda-equina-Symptomatik." }
+      ],
+      terms: [
+        { colloquial: "Nervenbeweglichkeit", latin: "Neurodynamik / Nervenmechanik" },
+        { colloquial: "Nervengleit-Übung", latin: "Neural Sliding / Nerve Gliding" },
+        { colloquial: "Nervendehnung", latin: "Neurales Tensioning / Neural Tension" },
+        { colloquial: "Doppelte Nerveneinklemmung", latin: "Double Crush Syndrom" },
+        { colloquial: "Nervenhülle (äußere)", latin: "Epineurium" },
+        { colloquial: "Nervenhülle (mittlere)", latin: "Perineurium" },
+        { colloquial: "Nervenhülle (innere)", latin: "Endoneurium" },
+        { colloquial: "Nervenschädigung Grad 1", latin: "Neuropraxie (Leitungsblock ohne Axonschaden)" },
+        { colloquial: "Nervenschädigung Grad 2", latin: "Axonotmesis (Axon unterbrochen, Hülle intakt)" },
+        { colloquial: "Nervenschädigung Grad 3", latin: "Neurotmesis (komplette Durchtrennung)" },
+      ]
+    }
+  ]
+}
+
+const TERMS_NEURO_EXTRA = [
+  { colloquial: "Gliazelle (Stützzelle)", latin: "Neuroglia / Gliocytus" },
+  { colloquial: "Gehirnhülle (3 Schichten)", latin: "Meningen (Dura mater, Arachnoidea, Pia mater)" },
+  { colloquial: "Blut-Hirn-Schranke", latin: "Barrera hemato-encephalica / Blood-Brain Barrier (BBB)" },
+  { colloquial: "Hirnwasser-Fluss", latin: "Liquorzirkulation (Ventrikelsystem → Subarachnoidalraum)" },
+  { colloquial: "Hirnventrikel", latin: "Ventriculus cerebri (Seitenventrikel, III., IV. Ventrikel)" },
+  { colloquial: "Bewusstseinsregulation", latin: "Retikuläres Aktivierungssystem (ARAS)" },
+  { colloquial: "Limbisches System (Gefühlshirn)", latin: "Systema limbicum (Amygdala, Hippocampus, cingulärer Kortex)" },
+  { colloquial: "Mandelkern (Angstzentrum)", latin: "Amygdala / Corpus amygdaloideum" },
+  { colloquial: "Gedächtniszentrum", latin: "Hippocampus" },
+  { colloquial: "Basalkerne (Bewegungskontrolle)", latin: "Basalganglien (Nucleus caudatus, Putamen, Globus pallidus)" },
+  { colloquial: "Großhirnfurche", latin: "Sulcus (Pl. Sulci)" },
+  { colloquial: "Großhirnwindung", latin: "Gyrus (Pl. Gyri)" },
+  { colloquial: "Hauptfurche (Motorik-Sensorik)", latin: "Sulcus centralis (Rolando'sche Furche)" },
+  { colloquial: "Bewegungsrinde", latin: "Motorcortex / Area 4 (primärer Motorkortex, Gyrus precentralis)" },
+  { colloquial: "Fühl-Rinde", latin: "Somatosensorischer Kortex / Area 1, 2, 3 (Gyrus postcentralis)" },
+  { colloquial: "Sehlappen", latin: "Okzipitallappen / Lobus occipitalis" },
+  { colloquial: "Hörlappen", latin: "Temporallappen / Lobus temporalis" },
+  { colloquial: "Stirnlappen", latin: "Frontallappen / Lobus frontalis" },
+  { colloquial: "Scheitellappen", latin: "Parietallappen / Lobus parietalis" },
+  { colloquial: "Körperschema im Gehirn", latin: "Homunculus (motorisch und sensorisch)" },
+  { colloquial: "Sprachzentrum (Produktion)", latin: "Broca-Zentrum / Area 44, 45 (Pars triangularis/opercularis)" },
+  { colloquial: "Sprachzentrum (Verstehen)", latin: "Wernicke-Zentrum / Area 22 (Gyrus temporalis superior)" },
+  { colloquial: "Pyramidenbahnkreuzung", latin: "Pyramidenbahnkreuzung / Decussatio pyramidum (Medulla oblongata)" },
+  { colloquial: "Rückenmarksstrang (hinten)", latin: "Funiculus posterior / Hinterstrang (Propriozeption, Tastsinn)" },
+  { colloquial: "Seitenstrang Rückenmark", latin: "Funiculus lateralis / Seitenstrang (Pyramidenbahn, Tractus spinothalamicus)" },
+  { colloquial: "Motorische Vorderhornzelle", latin: "Motoneuron (Vorderhorn / Cornu anterius medullae spinalis)" },
+  { colloquial: "Hinterwurzel Rückenmark", latin: "Radix dorsalis / Hinterwurzel (sensibel, afferent)" },
+  { colloquial: "Vorderwurzel Rückenmark", latin: "Radix ventralis / Vorderwurzel (motorisch, efferent)" },
+  { colloquial: "Nervenwurzelknoten", latin: "Spinales Ganglion / Ganglion spinale (DRG - Dorsal Root Ganglion)" },
+  { colloquial: "Nervenwurzelreizung", latin: "Radikulopathie / Radikuläres Syndrom" },
+  { colloquial: "Schmerzausstrahlung dem Nerv entlang", latin: "Dermatom / Radikuläre Symptomatik" },
+  { colloquial: "Muskelversorgungsgebiet", latin: "Myotom" },
+  { colloquial: "Autonome Nervenfaser (vor Umschaltung)", latin: "Präganglionäre Faser" },
+  { colloquial: "Autonome Nervenfaser (nach Umschaltung)", latin: "Postganglionäre Faser" },
+  { colloquial: "Erbrechens- und Atemzentrum", latin: "Medulla oblongata (Atemzentrum, Kreislaufzentrum, Schluckzentrum)" },
+  { colloquial: "Mittelhirn", latin: "Mesencephalon (Colliculi superiores/inferiores, Substantia nigra, VTA)" },
+  { colloquial: "Belohnungssystem", latin: "Mesolimbisches System (VTA → Nucleus accumbens)" },
+  { colloquial: "Schwarze Substanz (Parkinson)", latin: "Substantia nigra (Dopamin-Produktion)" },
+  { colloquial: "Signalübertragungs-Kaskade", latin: "Second-Messenger-System (cAMP, IP3/DAG, Ca²⁺)" },
+  { colloquial: "Gleichgewichtsorgan", latin: "Vestibularorgan / Labyrinthus vestibularis (Utriculus, Sacculus, Bogengänge)" },
+  { colloquial: "Schwindel durch Innenohr", latin: "Benigner paroxysmaler Lagerungsschwindel (BPLS) / Otolithiasis" },
+  { colloquial: "Augenfolge-Kontrolle", latin: "PPRF / Paramediane pontine Formatio reticularis (Blickmotorik)" },
+  { colloquial: "Hirnnerv Gleichgewicht", latin: "N. vestibulocochlearis (VIII)" },
+  { colloquial: "Hirnnerv Sehen", latin: "N. opticus (II)" },
+  { colloquial: "Hirnnerv Augenmuskel", latin: "N. oculomotorius (III), trochlearis (IV), abducens (VI)" },
+];
+
+const TERMS_MANUAL_EXTRA = [
+  { colloquial: "Muskel-Entspannungstechnik (PNF)", latin: "Anspannen-Entspannen-Technik / Hold-Relax (PIR – Postisometrische Relaxation)" },
+  { colloquial: "PNF-Grundmuster Arm", latin: "Diagonalmuster D1/D2 (PNF – Propriozeptive Neuromuskuläre Fazilitation)" },
+  { colloquial: "Widerstandsübung in Bewegung", latin: "Dynamic Reversals / Rhythmische Bewegungsumkehr" },
+  { colloquial: "Gelenk mit Bewegung (Mulligan)", latin: "MWM – Mobilization With Movement (Mulligan-Konzept)" },
+  { colloquial: "Natürliches Gleiten HWS", latin: "NAG – Natural Apophyseal Glide (Mulligan)" },
+  { colloquial: "Gestütztes natürliches Gleiten", latin: "SNAG – Sustained Natural Apophyseal Glide (Mulligan)" },
+  { colloquial: "Bewegungsrichtung bei Therapie", latin: "Richtungsabhängige Bevorzugung (McKenzie – Direction Preference)" },
+  { colloquial: "Verlagerung von Schmerz nach zentral", latin: "Zentralisationsphänomen (McKenzie)" },
+  { colloquial: "Verschlimmerung der Aussstrahlung", latin: "Peripheralisierung (McKenzie – negatives Zeichen)" },
+  { colloquial: "Funktionseinheit Wirbelsäule", latin: "Bewegungssegment (FSU – Functional Spinal Unit)" },
+  { colloquial: "Wirbelgelenk-Dysfunktion", latin: "Segmentale Dysfunktion / Blockierung" },
+  { colloquial: "Neutrale Gelenksstellung", latin: "Ruheposition (Resting Position / close-packed vs. open-packed)" },
+  { colloquial: "Maximaler Knochenkontakt", latin: "Close-packed Position (maximale Kongruenz)" },
+  { colloquial: "Lockerste Gelenkkapsel", latin: "Loose-packed Position (entspannteste Kapselposition)" },
+  { colloquial: "Behandlungsflächen-Ebene", latin: "Behandlungsebene (nach Kaltenborn – senkrecht zum konkaven Partner)" },
+  { colloquial: "Chronischer Kapselschrumpf", latin: "Adhesive Kapsulitis / Frozen Shoulder" },
+  { colloquial: "Sehnenschmerz", latin: "Tendinopathie (früher: Tendinitis / Tendinosis)" },
+  { colloquial: "Achillessehnenproblem", latin: "Tendinopathia Achillea / Achillessehnenpathologie" },
+  { colloquial: "Tennisellenbogen", latin: "Epicondylitis lateralis humeri / Laterale Epikondylalgie" },
+  { colloquial: "Golferellenbogen", latin: "Epicondylitis medialis humeri / Mediale Epikondylalgie" },
+  { colloquial: "Engpasssyndrom Nervus medianus", latin: "Karpaltunnelsyndrom (KTS) / Syndroma canalis carpi" },
+  { colloquial: "Engpasssyndrom Nervus ulnaris", latin: "Kubitaltunnelsyndrom / Sulcus-ulnaris-Syndrom" },
+  { colloquial: "Schulterhochstand", latin: "Impingement-Syndrom / Subakromiales Kompressionssyndrom" },
+  { colloquial: "Schulterinstabilität", latin: "Glenohumerale Instabilität (traumatisch TUBS / atraumatisch AMBRI)" },
+  { colloquial: "Kniescheibenschmerz", latin: "Patellofemorales Schmerzsyndrom (PFSS)" },
+  { colloquial: "Anziehwinkel Kniescheibe", latin: "Q-Winkel (Quadrizepswinkel)" },
+  { colloquial: "Sprunggelenk-Umknickung", latin: "Laterale Sprunggelenksdistorsion / Inversions-Supinationstrauma" },
+  { colloquial: "Außenband Sprunggelenk", latin: "Ligamentum talofibulare anterius (ATFL) – am häufigsten verletzt" },
+  { colloquial: "Stoßwellen-Therapie", latin: "Extrakorporale Stoßwellentherapie (ESWT)" },
+  { colloquial: "Faszien-Spannung", latin: "Myofasziale Restriktion / Fasziale Spannung" },
+  { colloquial: "Triggerpunkt (Muskelverhärtung)", latin: "Myofaszialer Triggerpunkt (aktiv / latent)" },
+  { colloquial: "Bindegewebszone am Rücken", latin: "Bindegewebsmassage (Leiterreflexzonen nach Dicke)" },
+  { colloquial: "Lymphdrainage", latin: "Manuelle Lymphdrainage (MLD) / Komplexe Physikalische Entstauungstherapie (KPE)" },
+  { colloquial: "Übungen gegen Widerstand", latin: "Progressives Widerstandstraining (PRE – Progressive Resistance Exercise)" },
+  { colloquial: "Dehnungsübung", latin: "Stretching / statisches vs. dynamisches Dehnen / PNF-Stretching" },
+  { colloquial: "Druckschmerz-Schwelle", latin: "Druckschmerzschwelle / Pressure Pain Threshold (PPT) – gemessen mit Algometer" },
+  { colloquial: "Beweglichkeitsmessung", latin: "Goniometrie / ROM-Messung (Goniometer, Inklinometer, CROM)" },
+  { colloquial: "Gleichgewichtsmessung", latin: "Posturographie / Balance-Testung (BESS, Star Excursion Balance Test)" },
+  { colloquial: "Funktioneller Bewegungstest", latin: "FMS – Functional Movement Screen" },
+  { colloquial: "Wiederkehrender Schmerz", latin: "Rezidiv / Rezidivierender Schmerz" },
+  { colloquial: "Nervenschmerz", latin: "Neuropathischer Schmerz / Neuropathie (z.B. bei Diabetes, Herpes)" },
+  { colloquial: "Komplexes regionales Schmerzsyndrom", latin: "CRPS (Complex Regional Pain Syndrome) – früher M. Sudeck / Kausalgie" },
+  { colloquial: "Gelenkentzündung", latin: "Arthritis (akute Entzündung) vs. Arthrose (chronisch-degenerativ)" },
+  { colloquial: "Gelenkverschleiß", latin: "Osteoarthrose / Gonarthrose (Knie), Coxarthrose (Hüfte)" },
+  { colloquial: "Gewebeverhärtung", latin: "Fibrose / Narbengewebe / Adhäsionen" },
+  { colloquial: "Knochenschwund", latin: "Osteoporose / Osteopenie" },
+  { colloquial: "Wirbelkörperbruch durch Osteoporose", latin: "Osteoporotische Kompressionsfraktur / Sinterungsfraktur" },
+  { colloquial: "Wirbelsäulenverkrümmung seitlich", latin: "Skoliose (funktionell / strukturell)" },
+  { colloquial: "Übermäßige Kyphose BWS", latin: "Hyperkyphose / M. Scheuermann / Rundrücken" },
+  { colloquial: "Hohlkreuz", latin: "Hyperlordose LWS / Hyperlordosis lumbalis" },
+  { colloquial: "Myelopathie HWS", latin: "Zervikale Myelopathie (Kompression Medulla spinalis in der HWS)" },
+];
+
+// ── ALLE BEGRIFFE ──────────────────────────────────────
+const ALL_TERMS = (function(){
+  const t = [];
+  [...CHAPTERS.neurobiologie, ...CHAPTERS.manuelleTherapie].forEach(ch => {
+    ch.terms.forEach(term => t.push({...term, chapter: ch.title, subject: ch.id && CHAPTERS.neurobiologie.find(c=>c.id===ch.id) ? 'neuro' : 'manual'}));
+  });
+  TERMS_NEURO_EXTRA.forEach(term => t.push({...term, chapter: 'Neurobiologie – Erweitert', subject: 'neuro'}));
+  TERMS_MANUAL_EXTRA.forEach(term => t.push({...term, chapter: 'Manuelle Therapie – Erweitert', subject: 'manual'}));
+  return t;
+})();
+
+// Fix subject field properly
+(function(){
+  const neuroIds = new Set(CHAPTERS.neurobiologie.map(c=>c.id));
+  ALL_TERMS.forEach(t => {
+    if(t.chapter === 'Neurobiologie – Erweitert') t.subject = 'neuro';
+    else if(t.chapter === 'Manuelle Therapie – Erweitert') t.subject = 'manual';
+    else {
+      const ch = [...CHAPTERS.neurobiologie, ...CHAPTERS.manuelleTherapie].find(c => c.title === t.chapter);
+      t.subject = ch ? (neuroIds.has(ch.id) ? 'neuro' : 'manual') : 'other';
+    }
+  });
+})();
+
+// ── APP STATE ──────────────────────────────────────────
+
+const STATE = {
+  subject: 'neurobiologie',
+  chIdx: 0,
+  view: 'content',
+  fontSize: 16,
+  speakRate: 0.88,
+  isSpeaking: false,
+  isListening: false,
+  isLoading: false,
+  sidebarOpen: true,
+  currentUtt: null,
+  recognition: null,
+  messages: [{role:'assistant', content:'Willkommen! Ich bin dein KI-Lernassistent für Neurobiologie und Manuelle Therapie. Stelle mir eine Frage, lass dir ein Thema erklären oder bitte um Prüfungsfragen – ich helfe dir beim Lernen!'}]
+};
+
+// ── TTS FUNCTIONS ──────────────────────────────────────
+function pickVoice() {
+    const voices = (window.speechSynthesis ? window.speechSynthesis.getVoices() : []) || [];
+    // Microsoft Stefan – tiefe natürliche Männerstimme (Windows)
+    return (
+      voices.find(v => v.name === "Microsoft Stefan Desktop - German (Germany)") ||
+      voices.find(v => v.name === "Microsoft Stefan - German (Germany)") ||
+      voices.find(v => v.name.toLowerCase().includes("stefan")) ||
+      voices.find(v => v.lang.startsWith("de") && v.name.toLowerCase().includes("male")) ||
+      voices.find(v => v.lang.startsWith("de")) ||
+      voices[0] || null
+    );
+}
+
+function preprocessText(raw) {
+    let t = raw;
+
+    // Markdown-Zeichen komplett entfernen
+    t = t.replace(/#{1,6}\s*/g, "");   // # ## ### etc.
+    t = t.replace(/\*{1,3}/g, "");     // * ** ***
+    t = t.replace(/_/g, " ");           // _ (kursiv/fett)
+    t = t.replace(/`/g, "");            // ` (code)
+    t = t.replace(/~/g, "");            // ~~ (durchgestrichen) – vor der circa-Regel
+
+    // ── Phonetische Korrekturen ──────────────────────────────
+    // Stefan behandelt viele lateinisch/griechische Fachbegriffe als Englisch.
+    // Lösung: durch deutsche Lautschrift-Schreibweise ersetzen, die Stefan
+    // korrekt als Deutsch ausspricht (o→o, nicht o→a).
+    const phonetics = {
+      // Neurobiologie
+      "Neuron":           "Neurohn",
+      "Neuronen":         "Neurohnen",
+      "neuronalen":       "neurohnalen",
+      "neuronale":        "neurohnale",
+      "neuronaler":       "neurohnaler",
+      "Neuroglia":        "Neurohglia",
+      "Axon":             "Axohn",
+      "Axonen":           "Axohnen",
+      "axonale":          "axohnale",
+      "axonalen":         "axohnalen",
+      "Axonhügel":        "Axohnhügel",
+      "Neurotransmitter": "Neuroh-transmitter",
+      "Synapse":          "Synapsse",
+      "Synapsen":         "Synapssen",
+      "synaptischen":     "synapptischen",
+      "synaptische":      "synapptische",
+      "Dendrit":          "Denndrit",
+      "Dendriten":        "Denndriten",
+      "Soma":             "Sohma",
+      "Perikaryon":       "Peri-karr-yon",
+      "Myelin":           "Mye-leen",
+      "Myelinscheide":    "Mye-leen-scheide",
+      "Oligodendrozyt":   "Oligodenndrozyt",
+      "Oligodendrozyten": "Oligodenndrohzyten",
+      "Astrozyt":         "Astroh-zyt",
+      "Astrozyten":       "Astroh-zyten",
+      "Mikroglia":        "Mikroh-glia",
+      "Nozizeptor":       "Nozi-zepptor",
+      "Nozizeptoren":     "Nozi-zepptoren",
+      "Nozizeption":      "Nozi-zeppzion",
+      "nozizeptiv":       "nozi-zepptiv",
+      "nozizeptiven":     "nozi-zepptiven",
+      "Rezeptor":         "Rezepptor",
+      "Rezeptoren":       "Rezepptoren",
+      "Propriozeption":   "Proprioh-zeppzion",
+      "propriozeptiv":    "proprioh-zepptiv",
+      "Kortex":           "Korrtex",
+      "kortikale":        "korrtikale",
+      "kortikalen":       "korrtikalen",
+      "Neurotomie":       "Neuroh-tomie",
+      "Neuropathie":      "Neuroh-pathie",
+      "Neuroplastizität": "Neuroh-plastizität",
+      "Hippocampus":      "Hippo-kampus",
+      "Amygdala":         "Amügdala",
+      "Thalamus":         "Tahla-mus",
+      "Hypothalamus":     "Hypo-tahla-mus",
+      "Cerebellum":       "Zerebellum",
+      "Cerebrum":         "Zerebrum",
+      "Medulla":          "Medulla",
+      "Encephalon":       "En-zefalon",
+      "Telencephalon":    "Tel-en-zefalon",
+      "Diencephalon":     "Di-en-zefalon",
+      "Mesencephalon":    "Mes-en-zefalon",
+      "Tractus":          "Traktus",
+      "Neuritis":         "Neu-rittis",
+      "Plexus":           "Plexus",
+      "Ganglion":         "Ganng-lion",
+      "Ganglien":         "Ganng-lien",
+      // Manuelle Therapie
+      "Arthrokinematik":  "Arthroh-kinematik",
+      "Osteokinematik":   "Osteoh-kinematik",
+      "Articulatio":      "Artiku-lazio",
+      "Acetabulum":       "Atzetabulum",
+      "Glenoid":          "Glenoid",
+      "Labrum":           "Lahbrum",
+      "Meniskus":         "Menniskus",
+      "Tendinopathie":    "Tendinoh-pathie",
+      "Pathologie":       "Pathologie",
+      "Osteoporose":      "Osteoh-pohrohse",
+      "Osteoarthrose":    "Osteoh-artrohse",
+      "Gonarthrose":      "Gonartrohse",
+      "Coxarthrose":      "Koxartrohse",
+      "Skoliose":         "Skoliohse",
+      "Kyphose":          "Kyphohse",
+      "Lordose":          "Lordohse",
+      "Arthritis":        "Artrittis",
+      "Arthrose":         "Artrohse",
+      "Fibrose":          "Fibrohse",
+    };
+
+    for (const [word, phon] of Object.entries(phonetics)) {
+      const re = new RegExp(`\\b${word}\\b`, "g");
+      t = t.replace(re, phon);
+    }
+
+    // Sonderzeichen & Formeln lesbar machen
+    t = t.replace(/⁺/g, " plus");
+    t = t.replace(/⁻/g, " minus");
+    t = t.replace(/²/g, " Quadrat");
+    t = t.replace(/³/g, " Kubik");
+    t = t.replace(/°/g, " Grad");
+    t = t.replace(/→/g, ", führt zu ");
+    t = t.replace(/←/g, ", kommt von ");
+    t = t.replace(/↔/g, ", wechselseitig mit ");
+    t = t.replace(/↑/g, " erhöht ");
+    t = t.replace(/↓/g, " erniedrigt ");
+    t = t.replace(/×/g, " mal ");
+    t = t.replace(/≈/g, " circa ");
+    t = t.replace(/≤/g, " kleiner gleich ");
+    t = t.replace(/>/g,  " größer als ");
+    t = t.replace(/</g,  " kleiner als ");
+    t = t.replace(/\//g, " oder ");
+    t = t.replace(/&/g,  " und ");
+
+    // Abkürzungen ausschreiben für natürliche Aussprache
+    const abbr = {
+      "ZNS":   "Zentralnervensystem",
+      "PNS":   "peripheres Nervensystem",
+      "ANS":   "autonomes Nervensystem",
+      "AP":    "Aktionspotenzial",
+      "NT":    "Neurotransmitter",
+      "LTP":   "Langzeitpotenzierung",
+      "LTD":   "Langzeitdepression",
+      "EPSP":  "exzitatorisches postsynaptisches Potenzial",
+      "IPSP":  "inhibitorisches postsynaptisches Potenzial",
+      "GABA":  "Gamma-Aminobuttersäure",
+      "ACh":   "Acetylcholin",
+      "PAG":   "periaquäduktales Grau",
+      "DNIC":  "diffuse nozizeptive Hemmung",
+      "CPM":   "konditionierte Schmerzmodulation",
+      "TENS":  "transkutane elektrische Nervenstimulation",
+      "CRPS":  "komplexes regionales Schmerzsyndrom",
+      "ROM":   "Bewegungsausmaß",
+      "AROM":  "aktives Bewegungsausmaß",
+      "PROM":  "passives Bewegungsausmaß",
+      "HVLA":  "Hochgeschwindigkeitsimpuls",
+      "SLR":   "Straight-Leg-Raise-Test",
+      "ULTT":  "oberer Extremitäten Spannungstest",
+      "SIG":   "Sakroiliakalgelenk",
+      "HWS":   "Halswirbelsäule",
+      "BWS":   "Brustwirbelsäule",
+      "LWS":   "Lendenwirbelsäule",
+      "VKB":   "vorderes Kreuzband",
+      "HKB":   "hinteres Kreuzband",
+      "MCL":   "mediales Seitenband",
+      "LCL":   "laterales Seitenband",
+      "FAI":   "femoroacetabuläres Impingement",
+      "PFSS":  "patellofemorales Schmerzsyndrom",
+      "PNF":   "propriozeptive neuromuskuläre Fazilitation",
+      "MWM":   "Mobilisation mit Bewegung",
+      "GMI":   "gestufte motorische Vorstellung",
+      "ICF":   "internationale Klassifikation der Funktionsfähigkeit",
+      "NRS":   "numerische Ratingskala",
+      "VAS":   "visuelle Analogskala",
+      "FSU":   "funktionelle Wirbelsäuleneinheit",
+      "ms":    "Millisekunden",
+      "mV":    "Millivolt",
+      "nm":    "Nanometer",
+    };
+
+    for (const [short, long] of Object.entries(abbr)) {
+      const re = new RegExp(`\\b${short.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "g");
+      t = t.replace(re, long);
+    }
+
+    // Klammern in Pausen umwandeln: "(xyz)" → ", xyz, "
+    t = t.replace(/\(([^)]+)\)/g, ", $1, ");
+
+    // Doppelpunkte und Semikolons als natürliche Pause
+    t = t.replace(/:/g, ",");
+    t = t.replace(/;/g, ",");
+
+    // Mehrfache Leerzeichen bereinigen
+    t = t.replace(/\s{2,}/g, " ");
+
+    return t.trim();
+}
+
+function speak(text, label = "") {
+    if (!(text && text.trim()) || !window.speechSynthesis) return;
+    window.speechSynthesis.cancel();
+
+    const cleaned = preprocessText(text);
+
+    // Chunks an Satz- und Kommapausen splitten
+    const rawParts = cleaned.replace(/([.!?])\s+/g, '$1|').replace(/,\s+/g, ',|').split('|').filter(function(p){ return p.trim().length > 0; });
+
+    const chunks = [];
+    let buf = "";
+    for (const part of rawParts) {
+      if ((buf + " " + part).trim().length > 150) {
+        if (buf.trim()) chunks.push(buf.trim());
+        buf = part;
+      } else {
+        buf = buf ? buf + " " + part : part;
+      }
+    }
+    if (buf.trim()) chunks.push(buf.trim());
+    if (chunks.length === 0) chunks.push(cleaned);
+
+    let idx = 0;
+    const speakNext = () => {
+      if (idx >= chunks.length) { setIsSpeaking(false); return; }
+      const utt = new SpeechSynthesisUtterance(chunks[idx++]);
+      const voice = pickVoice();
+      if (voice) utt.voice = voice;
+      utt.lang    = "de-DE";
+      utt.rate    = STATE.speakRate;
+      utt.pitch   = 0.9;
+      utt.volume  = 1.0;
+      utt.onstart = () => { setIsSpeaking(true); if (idx === 1 && label) announce('Vorlesen: ' + label); };
+      utt.onend   = speakNext;
+      utt.onerror = (e) => { if (e.error !== "interrupted") setIsSpeaking(false); };
+      STATE.currentUtt = utt;
+      window.speechSynthesis.speak(utt);
+    };
+
+    if (window.speechSynthesis.getVoices().length === 0) {
+      window.speechSynthesis.onvoiceschanged = () => { window.speechSynthesis.onvoiceschanged = null; speakNext(); };
+    } else {
+      speakNext();
+    }
+}
+
+function stopSpeaking() {
+    window.speechSynthesis && window.speechSynthesis.cancel();
+    setIsSpeaking(false);
+    announce("Vorlesen gestoppt.");
+}
+
+// fix setIsSpeaking
+function setIsSpeaking(v) {
+  STATE.isSpeaking = v;
+  const btn = document.getElementById('playBtn');
+  const rbtn = document.getElementById('readBtn');
+  if(btn) btn.textContent = v ? '⏹' : '▶';
+  if(btn) btn.classList.toggle('on', v);
+  if(rbtn) rbtn.textContent = v ? '⏹ Stop' : '▶ Vorlesen';
+}
+
+function announce(msg) {
+  const el = document.getElementById('ann');
+  if(el) { el.textContent = ''; setTimeout(()=>{ el.textContent = msg; }, 50); }
+}
+
+// ── RENDER FUNCTIONS ────────────────────────────────────
+
+function currentChapters() { return CHAPTERS[STATE.subject]; }
+function currentChapter() { return currentChapters()[STATE.chIdx]; }
+function subjectColor() { return STATE.subject === 'neurobiologie' ? 'var(--neuro)' : 'var(--manual)'; }
+
+function setSubjectColor() {
+  document.documentElement.style.setProperty('--sub', subjectColor());
+  // update badge color
+  const badge = document.getElementById('tbadge');
+  if(badge) {
+    const col = STATE.subject === 'neurobiologie' ? '#a78bfa' : '#34d399';
+    badge.style.background = `rgba(${STATE.subject==='neurobiologie'?'167,139,250':'52,211,153'},.1)`;
+    badge.style.borderColor = `rgba(${STATE.subject==='neurobiologie'?'167,139,250':'52,211,153'},.3)`;
+    badge.style.color = col;
+  }
+}
+
+function renderSidebar() {
+  // subject buttons
+  document.getElementById('snNeuro').className = 'subbtn' + (STATE.subject==='neurobiologie'?' an':'');
+  document.getElementById('snManual').className = 'subbtn' + (STATE.subject==='manuelleTherapie'?' am':'');
+
+  // chapter list
+  const list = document.getElementById('chlist');
+  list.innerHTML = '<div class="chlbl">KAPITEL</div>';
+  currentChapters().forEach((ch, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'chbtn' + (i===STATE.chIdx?' act':'');
+    btn.setAttribute('aria-label', ch.title);
+    btn.setAttribute('data-idx', i);
+    btn.innerHTML = `<span class="chicon">${ch.icon}</span><span>${ch.title}</span>`;
+    btn.onclick = () => { STATE.chIdx = i; renderAll(); };
+    list.appendChild(btn);
+  });
+}
+
+function renderViewButtons() {
+  document.querySelectorAll('.vbtn').forEach(btn => {
+    btn.classList.toggle('act', btn.dataset.view === STATE.view);
+  });
+}
+
+function renderContent() {
+  const ch = currentChapter();
+  document.getElementById('chmeta').innerHTML =
+    `<span>${STATE.subject==='neurobiologie'?'🧠 NEUROBIOLOGIE':'🤲 MANUELLE THERAPIE'}</span>
+     <span style="color:var(--border)">·</span>
+     <span>Kapitel ${STATE.chIdx+1} / ${currentChapters().length}</span>`;
+  document.getElementById('chtitle').textContent = ch.title;
+
+  // diagram
+  const da = document.getElementById('diagArea');
+  da.innerHTML = '';
+  if(ch.svgKey && SVGS[ch.svgKey]) {
+    da.innerHTML = `
+      <div class="dbox">
+        <div class="dhdr">
+          <span class="dlbl">📊 DIAGRAMM</span>
+          <button class="spkbtn" onclick="_speak(${_reg(ch.svgCaption||'')}, 'Diagramm')">🔊 Beschreiben</button>
+        </div>
+        ${SVGS[ch.svgKey]}
+        <p class="dcap">${ch.svgCaption||''}</p>
+      </div>`;
+  }
+
+  // sections
+  const sa = document.getElementById('secArea');
+  sa.innerHTML = ch.sections.map(s => `
+    <div class="scard">
+      <div class="shdr">
+        <span class="stitle">${s.subtitle}</span>
+        <button class="spkbtn" onclick="_speak(${_reg(s.text)}, ${_reg(s.subtitle)})">🔊</button>
+      </div>
+      <p class="stext">${s.text}</p>
+    </div>`).join('');
+
+  // terms
+  const ta = document.getElementById('termArea');
+  if(ch.terms && ch.terms.length) {
+    ta.innerHTML = `
+      <div class="tbox">
+        <div class="thdr">
+          <span class="ttitle">📖 KAPITEL-BEGRIFFE</span>
+          <span class="cl">${ch.terms.length} Begriffe</span>
+        </div>
+        <div class="tgrid">
+          ${ch.terms.map(t => `
+            <div class="tcard">
+              <div class="tlbl">Deutsch</div>
+              <div class="tcol">${t.colloquial}</div>
+              <div class="tlbl">Latein / Fachbegriff</div>
+              <div class="tlat">${t.latin}</div>
+              <button class="tspk" onclick="_speak(${_reg(t.colloquial+'. Lateinisch: '+t.latin)})">🔊 vorlesen</button>
+            </div>`).join('')}
+        </div>
+      </div>`;
+  } else {
+    ta.innerHTML = '';
+  }
+
+  // nav
+  document.getElementById('prevBtn').disabled = STATE.chIdx === 0;
+  document.getElementById('nextBtn').disabled = STATE.chIdx === currentChapters().length - 1;
+  document.getElementById('navCnt').textContent = `${STATE.chIdx+1} / ${currentChapters().length}`;
+}
+
+function renderGlossary() {
+  const search = document.getElementById('gsrch').value.toLowerCase();
+  const filter = document.getElementById('gflt').value;
+  document.getElementById('gsub').textContent = `${ALL_TERMS.length} Begriffe gesamt · Deutsch ↔ Latein`;
+
+  let terms = ALL_TERMS;
+  if(filter === 'neuro') terms = terms.filter(t=>t.subject==='neuro');
+  if(filter === 'manual') terms = terms.filter(t=>t.subject==='manual');
+  if(search) terms = terms.filter(t =>
+    t.colloquial.toLowerCase().includes(search) ||
+    t.latin.toLowerCase().includes(search) ||
+    t.chapter.toLowerCase().includes(search));
+
+  document.getElementById('gcnt').textContent = `${terms.length} Treffer`;
+
+  document.getElementById('ggrid').innerHTML = terms.map(t => `
+    <div class="gcard">
+      <div class="gcch">${t.chapter}</div>
+      <div class="gcols">
+        <div class="gcol">
+          <div class="tlbl">Deutsch</div>
+          <div class="tcol">${t.colloquial}</div>
+        </div>
+        <div class="gdiv"></div>
+        <div class="gcol">
+          <div class="tlbl">Latein</div>
+          <div class="tlat">${t.latin}</div>
+        </div>
+      </div>
+      <button class="tspk" onclick="_speak(${_reg(t.colloquial+'. Lateinisch: '+t.latin)})">🔊 vorlesen</button>
+    </div>`).join('');
+}
+
+function renderAI() {
+  const ch = currentChapter();
+  document.getElementById('aisub').textContent =
+    `Aktuelles Kapitel: „${ch.title}" · ${STATE.subject==='neurobiologie'?'Neurobiologie':'Manuelle Therapie'}`;
+
+  const log = document.getElementById('chatlog');
+  log.innerHTML = STATE.messages.map(m => `
+    <div class="msg ${m.role==='user'?'u':''}">
+      <div class="mav">${m.role==='user'?'👤':'🤖'}</div>
+      <div class="mbub">${escHtml(m.content)}${m.role==='assistant'?'<br><button class="tspk" onclick="_speak('+_reg(m.content)+', \'KI-Antwort\')">🔊 vorlesen</button>':''}</div>
+    </div>`).join('');
+  if(STATE.isLoading) {
+    log.innerHTML += `<div class="msg"><div class="mav">🤖</div><div class="mbub thinking">Denke nach…</div></div>`;
+  }
+  log.scrollTop = log.scrollHeight;
+}
+
+function escHtml(str) {
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
+}
+
+function renderAll() {
+  setSubjectColor();
+  renderSidebar();
+  renderViewButtons();
+
+  // Show/hide the three view panels
+  document.getElementById('cv').classList.toggle('hidden', STATE.view !== 'content');
+  document.getElementById('gv').classList.toggle('hidden', STATE.view !== 'glossary');
+  document.getElementById('av').classList.toggle('hidden', STATE.view !== 'ai');
+
+  if(STATE.view === 'content') renderContent();
+  else if(STATE.view === 'glossary') renderGlossary();
+  else if(STATE.view === 'ai') renderAI();
+
+  // sidebar toggle
+  document.getElementById('sb').classList.toggle('closed', !STATE.sidebarOpen);
+  document.body.style.fontSize = STATE.fontSize + 'px';
+}
+
+// ── EVENT LISTENERS ──────────────────────────────────────
+
+document.getElementById('sbtgl').onclick = () => { STATE.sidebarOpen = !STATE.sidebarOpen; renderAll(); };
+
+document.querySelectorAll('.vbtn').forEach(btn => {
+  btn.onclick = () => {
+    STATE.view = btn.dataset.view;
+    renderAll();
+    if(STATE.view === 'glossary') renderGlossary();
+    if(STATE.view === 'ai') renderAI();
+  };
+});
+
+document.getElementById('snNeuro').onclick = () => {
+  STATE.subject = 'neurobiologie'; STATE.chIdx = 0; STATE.view = 'content'; renderAll();
+};
+document.getElementById('snManual').onclick = () => {
+  STATE.subject = 'manuelleTherapie'; STATE.chIdx = 0; STATE.view = 'content'; renderAll();
+};
+
+document.getElementById('prevBtn').onclick = () => {
+  if(STATE.chIdx > 0) { STATE.chIdx--; renderAll(); announce('Voriges Kapitel'); }
+};
+document.getElementById('nextBtn').onclick = () => {
+  if(STATE.chIdx < currentChapters().length-1) { STATE.chIdx++; renderAll(); announce('Nächstes Kapitel'); }
+};
+
+document.getElementById('playBtn').onclick = () => {
+  if(STATE.isSpeaking) stopSpeaking(); else speakChapter();
+};
+document.getElementById('readBtn').onclick = () => {
+  if(STATE.isSpeaking) stopSpeaking(); else speakChapter();
+};
+document.getElementById('quizBtn').onclick = () => {
+  STATE.view = 'ai'; renderAll();
+  const ch = currentChapter();
+  sendAI('Stelle mir 3 Prüfungsfragen aus dem Kapitel "' + ch.title + '" auf Niveau der deutschen staatlichen Physiotherapie-Prüfung.');
+};
+
+function speakChapter() {
+  const ch = currentChapter();
+  const svgDesc = ch.svgCaption ? 'Diagramm Beschreibung. ' + ch.svgCaption + '. ' : '';
+  const sections = ch.sections.map(s => s.subtitle + '. ' + s.text).join('. ');
+  speak('Kapitel ' + ch.title + '. ' + svgDesc + sections, ch.title);
+}
+
+document.getElementById('rateSlider').oninput = function() {
+  STATE.speakRate = parseFloat(this.value);
+  document.getElementById('rateVal').textContent = this.value + '×';
+};
+document.getElementById('fontM').onclick = () => { STATE.fontSize = Math.max(13, STATE.fontSize-2); renderAll(); };
+document.getElementById('fontP').onclick = () => { STATE.fontSize = Math.min(32, STATE.fontSize+2); renderAll(); };
+
+// Glossary search/filter
+document.getElementById('gsrch').oninput = renderGlossary;
+document.getElementById('gflt').onchange = renderGlossary;
+
+// AI
+const aiInp = document.getElementById('aiInp');
+const sndBtn = document.getElementById('sndBtn');
+aiInp.oninput = () => { sndBtn.disabled = !aiInp.value.trim() || STATE.isLoading; };
+aiInp.onkeydown = e => { if(e.key==='Enter' && !e.shiftKey) { e.preventDefault(); if(!sndBtn.disabled) sendAI(aiInp.value); } };
+sndBtn.onclick = () => { if(aiInp.value.trim()) sendAI(aiInp.value); };
+
+// Quick buttons
+document.querySelectorAll('.qbtn').forEach(btn => {
+  btn.onclick = () => {
+    const ch = currentChapter();
+    const map = {
+      'Kapitel einfach erklären': 'Erkläre mir das Kapitel "'+ch.title+'" in einfacher Sprache.',
+      '3 Prüfungsfragen stellen': 'Stelle mir 3 Prüfungsfragen aus "'+ch.title+'".',
+      'Wichtigste Fachbegriffe?': 'Was sind die wichtigsten Fachbegriffe in "'+ch.title+'"? Nenne Deutsch und Latein.',
+      'Klinische Relevanz?': 'Erkläre die klinische Relevanz von "'+ch.title+'" für die Physiotherapiepraxis.',
+      'Häufige Prüfungsfallen?': 'Was sind häufige Fehler und Prüfungsfallen beim Thema "'+ch.title+'"?',
+    };
+    sendAI(map[btn.textContent] || btn.textContent);
+  };
+});
+
+async function sendAI(msg) {
+  if(!msg.trim() || STATE.isLoading) return;
+  STATE.messages.push({role:'user', content: msg.trim()});
+  aiInp.value = '';
+  sndBtn.disabled = true;
+  STATE.isLoading = true;
+  renderAI();
+
+  const ch = currentChapter();
+  const ctx = `Du bist ein Experte für Physiotherapie-Prüfungsvorbereitung (Neurobiologie & Manuelle Therapie, deutsche staatliche Prüfung). Die Nutzerin ist blind – antworte ohne Aufzählungszeichen und Sternchen. Nenne stets deutschen und lateinischen Fachbegriff. Aktuelles Kapitel: "${ch.title}" (${STATE.subject==='neurobiologie'?'Neurobiologie':'Manuelle Therapie'}).`;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: ctx,
+        messages: STATE.messages.filter(m=>m.role!=='system').slice(-10)
+      })
+    });
+    const data = await res.json();
+    const reply = data.content && data.content[0] && data.content[0].text || 'Keine Antwort erhalten.';
+    STATE.messages.push({role:'assistant', content: reply});
+  } catch(e) {
+    STATE.messages.push({role:'assistant', content: 'Verbindungsfehler. Bitte prüfe die Internetverbindung.'});
+  }
+  STATE.isLoading = false;
+  renderAI();
+  sndBtn.disabled = !aiInp.value.trim();
+}
+
+// Speech recognition
+document.getElementById('micBtn').onclick = () => {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR) { announce('Spracherkennung nicht verfügbar.'); return; }
+  if(STATE.isListening) { STATE.recognition && STATE.recognition.stop(); STATE.isListening = false; document.getElementById('micBtn').classList.remove('on'); return; }
+  const rec = new SR();
+  rec.lang = 'de-DE';
+  rec.continuous = false;
+  rec.interimResults = false;
+  rec.onresult = e => { aiInp.value = e.results[0][0].transcript; sndBtn.disabled = false; announce('Sprache erkannt.'); };
+  rec.onend = () => { STATE.isListening = false; document.getElementById('micBtn').classList.remove('on'); };
+  rec.onerror = () => { STATE.isListening = false; document.getElementById('micBtn').classList.remove('on'); };
+  STATE.recognition = rec;
+  rec.start();
+  STATE.isListening = true;
+  document.getElementById('micBtn').classList.add('on');
+  announce('Ich höre zu…');
+};
+
+// Keyboard shortcuts
+document.addEventListener('keydown', e => {
+  if(e.target.tagName==='INPUT' || e.target.tagName==='TEXTAREA' || e.target.tagName==='SELECT') return;
+  if(e.key==='ArrowRight'||e.key==='n') { if(STATE.chIdx<currentChapters().length-1){STATE.chIdx++;renderAll();announce('Nächstes Kapitel');} }
+  if(e.key==='ArrowLeft'||e.key==='p') { if(STATE.chIdx>0){STATE.chIdx--;renderAll();announce('Voriges Kapitel');} }
+  if(e.key==='r') speakChapter();
+  if(e.key==='s') stopSpeaking();
+  if(e.key==='1') { STATE.view='content'; renderAll(); }
+  if(e.key==='2') { STATE.view='glossary'; renderAll(); renderGlossary(); }
+  if(e.key==='3') { STATE.view='ai'; renderAll(); renderAI(); }
+});
+
+// Terms badge count
+document.getElementById('tbadge').textContent = ALL_TERMS.length + ' Begriffe';
+
+// ── INIT ──────────────────────────────────────────────────
+renderAll();
+</script>
+</body>
+</html>
